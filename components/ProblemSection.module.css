@@ -1,0 +1,512 @@
+.container {
+  /* --- EASY DESIGN SETTINGS --- */
+  --problem-section-padding-top: clamp(20px, 4vw, 60px);
+  /* Теперь отступ сверху равен отступу слева на любых экранах */
+  --problem-section-padding-bottom: clamp(20px, 4vw, 60px);
+  /* Space inside section after cards */
+  --problem-divider-gap: 100px;
+  /* Gap between section border and divider line */
+  --problem-left-col-flex: 0 0 50%;
+  /* Force exactly 50% width */
+  --problem-right-col-flex: 0 0 50%;
+  /* Force exactly 50% width */
+  --problem-card-height: 500px;
+  --problem-card-max-width: 1260px;
+  /* Prevents cards from stretching too much */
+  /* --- RIVE ANIMATION SETTINGS --- */
+  --problem-rive-width: 1500px;
+  /* Ширина элемента Rive (оставьте большой, чтобы не обрезалось по краям) */
+  --problem-rive-height: 492px;
+  /* Высота самого элемента Rive */
+  --problem-rive-y-offset: -52%;
+  /* Регулировка положения по вертикали (двигать вверх-вниз, например -40% или -60%) */
+  --problem-animation-scale: 1.2;
+  /* Пропорциональный скейл (масштаб) элемента Rive */
+  /* ---------------------------- */
+  width: 100%;
+}
+
+.section {
+  width: 100%;
+  display: flex;
+  gap: 0;
+  padding: 0;
+  position: relative;
+  border-top: 1px solid #343435;
+  border-bottom: 1px solid #343435;
+}
+
+.leftCol {
+  flex: var(--problem-left-col-flex);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 140px;
+  height: fit-content;
+  padding: var(--problem-section-padding-top) clamp(20px, 4vw, 60px) var(--problem-section-padding-bottom);
+}
+
+.title {
+  color: #FFFFFF;
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.rightCol {
+  flex: var(--problem-right-col-flex);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 1px solid #343435;
+  padding-bottom: 0;
+  position: relative;
+  /* Crucial for absolute positioned counter wrapper */
+}
+
+.card {
+  width: 100%;
+  max-width: var(--problem-card-max-width);
+  height: var(--problem-card-height);
+  background: transparent;
+  border-bottom: 1px solid #343435;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:last-child {
+  border-bottom: none;
+}
+
+.animationWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.riveCanvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, var(--problem-rive-y-offset));
+  width: calc(var(--problem-rive-width) * var(--problem-animation-scale, 1));
+  height: calc(var(--problem-rive-height) * var(--problem-animation-scale, 1));
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+/* Individual adjustments for artboard inconsistencies */
+.card:nth-child(1) .riveCanvas {
+  margin-top: 0px;
+}
+
+.card:nth-child(2) .riveCanvas {
+  margin-top: 10px;
+}
+
+.card:nth-child(3) .riveCanvas {
+  margin-top: 0px;
+}
+
+.textWrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 2;
+  /* Optional: faint gradient to ensure text readability if animations overlap */
+  background: linear-gradient(to top, rgba(29, 29, 31, 1) 50%, rgba(29, 29, 31, 0) 100%);
+}
+
+.cardNumber {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 16px;
+  font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+  font-weight: 500;
+}
+
+.cardText {
+  color: #FFFFFF;
+  /* ТУТ НАСТРАИВАЕТСЯ РАЗМЕР ТЕКСТА 1-ОЙ И 2-ОЙ КАРТОЧКИ */
+  /* Я сделал 32px, чтобы размер совпадал с тем, что ты поставил для 3-ей карточки */
+  font-size: 32px;
+  /* Applied exact desktop value */
+  font-family: 'Inter', var(--font-inter), sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  max-width: 590px;
+  /* Applied exact desktop value */
+}
+
+.cardTextSmall {
+  /* ТУТ НАСТРАИВАЕТСЯ РАЗМЕР ТЕКСТА 3-ЕЙ КАРТОЧКИ ("Arbitrage re-aligns...") */
+  /* Раньше было 26px, я сделал 28px, чтобы было как у остальных */
+  font-size: 32px;
+}
+
+.dividerWrapper {
+  margin-top: var(--problem-divider-gap);
+}
+
+
+
+
+.counterWrapper {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 60px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.dynamicCounter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 140px; /* Aligns with .leftCol sticky top */
+  width: 60px;
+  height: 36px;
+  background-color: #A3A46B;
+  color: #1D1D1F;
+  font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  border-left: 1px solid #343435;
+  border-bottom: 1px solid #343435;
+  letter-spacing: 0.05em;
+  pointer-events: auto;
+}
+
+/* GSAP/CSS Animations for SVGs */
+
+.spinSlow {
+  animation: spin 30s linear infinite;
+  transform-origin: 261px 261px;
+}
+
+.dashSpin {
+  stroke-dasharray: 4 12;
+  animation: dashMove 20s linear infinite;
+}
+
+.dashSpinReverse {
+  animation: spin 40s linear infinite reverse;
+  transform-origin: 261px 261px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dashMove {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: 1000;
+  }
+}
+
+.pulse,
+.pulseDelay1,
+.pulseDelay2,
+.pulseDelay3 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pulse {
+  animation: pulseAnim 3s ease-in-out infinite;
+}
+
+.pulseDelay1 {
+  animation: pulseAnim 3s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.pulseDelay2 {
+  animation: pulseAnim 3s ease-in-out infinite;
+  animation-delay: 1.0s;
+}
+
+.pulseDelay3 {
+  animation: pulseAnim 3s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+.pulseSlow {
+  animation: pulseAnim 6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes pulseAnim {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+.floatY {
+  animation: floatYAnim 6s ease-in-out infinite;
+}
+
+.floatYDelay {
+  animation: floatYAnim 6s ease-in-out infinite;
+  animation-delay: 3s;
+}
+
+@keyframes floatYAnim {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.ripple1 {
+  animation: rippleAnim 4s linear infinite;
+  animation-delay: 0s;
+}
+
+.ripple2 {
+  animation: rippleAnim 4s linear infinite;
+  animation-delay: 0.8s;
+}
+
+.ripple3 {
+  animation: rippleAnim 4s linear infinite;
+  animation-delay: 1.6s;
+}
+
+.ripple4 {
+  animation: rippleAnim 4s linear infinite;
+  animation-delay: 2.4s;
+}
+
+.ripple5 {
+  animation: rippleAnim 4s linear infinite;
+  animation-delay: 3.2s;
+}
+
+@keyframes rippleAnim {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.8;
+  }
+
+  80% {
+    opacity: 0.2;
+  }
+
+  100% {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+}
+
+.flyThrough {
+  animation: flyThroughAnim 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.flyThroughDelay {
+  animation: flyThroughAnim 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 2s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes flyThroughAnim {
+  0% {
+    transform: translateY(-40px) scale(1.1);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+    transform: translateY(80px) scale(0.3);
+  }
+
+  100% {
+    transform: translateY(100px) scale(0.1);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .section {
+    flex-direction: column;
+    padding: 20px 0 0 0;
+    border-top: none;
+  }
+
+  .riveCanvas {
+    will-change: auto; /* Remove permanent GPU layer on mobile */
+  }
+
+  .leftCol {
+    position: relative;
+    top: 0;
+    margin-bottom: 20px;
+    padding: 0 20px;
+    height: auto;
+  }
+
+  .title {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .rightCol {
+    padding-bottom: 0px;
+    border-left: none;
+  }
+
+  .card {
+    height: 450px;
+    /* Decreased from 480px to be slightly more compact vertically */
+    max-width: 100%;
+    position: relative;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #343435;
+    z-index: 10;
+  }
+
+  .cardNumber {
+    font-size: 14px;
+    /* clean micro font */
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+    font-weight: 500;
+  }
+
+  .cardText {
+    font-family: 'Inter', var(--font-inter), sans-serif;
+    font-weight: 400;
+    font-size: 29px;
+    /* EXACT CUSTOM DEVTOOLS SIZE */
+    line-height: 30px;
+    /* EXACT CUSTOM DEVTOOLS LINE-HEIGHT */
+    letter-spacing: -0.03em;
+    /* EXACT CUSTOM DEVTOOLS LETTER-SPACING */
+    max-width: 350px;
+    /* EXACT CUSTOM DEVTOOLS MAX-WIDTH */
+  }
+
+  .cardTextSmall {
+    font-size: 26px;
+    line-height: 28px;
+  }
+
+  .textWrapper {
+    padding: 0 24px 32px 24px;
+    /* More comfortable padding */
+    background: none;
+    gap: 12px;
+    /* Tight gap like in screenshot 1 */
+  }
+
+  .riveCanvas {
+    width: 480px;
+    /* Smaller Rive canvas size so it does not overlap text aggressively */
+    height: 480px;
+    top: 0;
+    transform: translate(-50%, -58%);
+    /* Compensate for artwork offset to sit center exactly on upper border */
+  }
+
+  .counterWrapper {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 48px;
+    pointer-events: none;
+    z-index: 20;
+  }
+
+  .dynamicCounter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 60px;
+    right: 0;
+    width: 48px;
+    height: 28px;
+    font-size: 13px;
+    pointer-events: auto;
+  }
+}
+
+/* ---- Phone only overrides ---- */
+@media (max-width: 768px) {
+  .riveCanvas {
+    /* --- НАСТРОЙКИ РАЗМЕРА RIVE-АНИМАЦИИ НА МОБИЛЬНОМ --- */
+    /* Ширина и высота анимации (сделали меньше, на планшетах/десктопе было 480px+) */
+    width: 380px;
+    height: 380px;
+    
+    /* Сдвиг по вертикали для красивого центрирования (можно двигать вверх-вниз в %) */
+    transform: translate(-50%, -62%);
+    /* --------------------------------------------------- */
+  }
+}

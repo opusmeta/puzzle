@@ -1,0 +1,52 @@
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Base styles for paths */
+.path {
+  transition: fill 0.3s ease, stroke 0.3s ease, opacity 0.3s ease;
+}
+
+/* Text glow styles */
+.textActive {
+  fill: #FFFFFF; /* Bright white/cyan for active text */
+  opacity: 1;
+  transition: fill 0.3s ease, opacity 0.3s ease;
+}
+
+.textInactive {
+  fill: #828282; /* Dimmed for inactive text */
+  opacity: 0.5;
+  transition: fill 0.3s ease, opacity 0.3s ease;
+}
+
+/* Box styles */
+.boxActive {
+  fill: #84E0F7; /* Solid cyan fill */
+  stroke: #84E0F7;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.boxInactive {
+  fill: #1D1D1F; /* Dark background */
+  stroke: #84E0F7; /* Cyan outline */
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+/* Plus/Minus Icon inside the box */
+.iconActive {
+  fill: #1D1D1F; /* Dark icon on cyan background */
+  transition: fill 0.3s ease;
+}
+
+.iconInactive {
+  fill: #84E0F7; /* Cyan icon on dark background */
+  transition: fill 0.3s ease;
+}
+
+/* Interactive Groups */
+.interactiveGroup {
+  cursor: pointer;
+}

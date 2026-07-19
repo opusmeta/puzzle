@@ -1,0 +1,315 @@
+.hero {
+  /* --- EASY DESIGN SETTINGS --- */
+  --hero-btn-width: 175px;
+  --hero-btn-height: 48px;
+  --hero-btn-font-size: 18px;
+  --hero-right-text-size: 45px;
+  --hero-right-text-lh: 42px;
+  --hero-right-text-max-width: 522px;
+  /* ---------------------------- */
+
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 44px);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  perspective: 1200px;
+}
+
+/* Large centered torus logo */
+.torusLogoContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+
+
+.torusLogoContainer canvas {
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+  /* Canvas is transparent; container bg #1D1D1F shows through */
+}
+
+/* Left content block */
+.leftContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 34px 40px;
+  max-width: 586px;
+}
+
+.title {
+  color: #ffffff;
+  font-size: 64px;
+  font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+  font-weight: 500;
+  line-height: 58px;
+  letter-spacing: -3.2px;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* Buttons */
+.desktopButtons {
+  display: flex;
+  width: 100%;
+}
+
+.mobileButtons {
+  display: none;
+  width: 100%;
+}
+
+.iconLink {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.docBtn {
+  width: var(--hero-btn-width);
+  height: var(--hero-btn-height);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.docBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.docBtnText {
+  color: #ffffff;
+  font-size: var(--hero-btn-font-size);
+  font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.8px;
+  text-transform: uppercase;
+}
+
+.launchBtn {
+  width: var(--hero-btn-width);
+  height: var(--hero-btn-height);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #84E0F7;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.launchBtn:hover {
+  background: #a8eaf9;
+}
+
+.launchBtnText {
+  color: #1D1D1F;
+  font-size: var(--hero-btn-font-size);
+  font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.8px;
+  text-transform: uppercase;
+}
+
+/* Right text block — matches Figma (Frame 134) */
+.rightText {
+  position: absolute;
+  right: 60px;
+  bottom: 40px;
+  z-index: 1;
+  max-width: var(--hero-right-text-max-width);
+  text-align: right;
+  color: #ffffff;
+  font-size: var(--hero-right-text-size);
+  font-family: 'Inter', var(--font-inter), sans-serif;
+  font-weight: 300;
+  /* Dropped from 400 to 300 to visually match Figma's thinner rendering on web */
+  line-height: var(--hero-right-text-lh);
+  letter-spacing: -0.84px;
+}
+
+/* ---- Small desktop ---- */
+@media (min-width: 1025px) and (max-width: 1400px) {
+  .rightText {
+    font-size: 32px;
+    line-height: 34px;
+    max-width: 400px;
+    right: 40px;
+    bottom: 30px;
+  }
+}
+
+/* ---- Mobile + Tablet ---- */
+@media (max-width: 1024px) {
+  .hero {
+    min-height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 44px;
+    /* Space for fixed header */
+  }
+
+  .torusLogoContainer {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    height: 500px;
+    margin: 20px 0 0 0;
+    order: 2;
+    overflow: visible;
+  }
+
+  .torusLogoInner {
+    width: 100%;
+    height: 500px;
+  }
+
+  .leftContent {
+    padding: 40px 20px 20px 20px;
+    gap: 12px;
+    order: 1;
+    max-width: 100%;
+  }
+
+  .title {
+    font-size: clamp(28px, 9.5vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    word-break: break-word;
+  }
+
+  .desktopButtons {
+    display: none;
+  }
+
+  .mobileButtons {
+    display: flex;
+    order: 4;
+    width: 100%;
+    padding: 0 20px 20px 20px;
+    margin-top: 10px;
+    gap: 8px;
+  }
+
+  .buttons {
+    flex-wrap: nowrap;
+    /* Keep them side by side */
+  }
+
+  .docBtn,
+  .launchBtn {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    /* Let them fill the space */
+    height: 48px;
+    /* Restored original height */
+  }
+
+  .rightText {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    text-align: left;
+    padding: 20px 20px 30px 20px;
+    order: 3;
+    max-width: 100%;
+    /* Добавляем white-space: nowrap, чтобы скрыть баг с разрывом ScrambleText на узких экранах */
+    white-space: nowrap;
+    /* Уменьшаем минимальный размер шрифта до 14px, чтобы текст масштабировался на узких экранах (iPhone SE и т.д.) без обрезки */
+    font-size: clamp(14px, 5.5vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -0.2px;
+  }
+
+  .mobileBreak {
+    display: block;
+  }
+}
+
+@media (min-width: 1025px) {
+  .mobileBreak {
+    display: none;
+  }
+}
+
+/* ---- Phone only overrides ---- */
+@media (max-width: 768px) {
+  .hero {
+    /* --- НАСТРОЙКИ МОБИЛЬНОЙ ВЕРСИИ HERO --- */
+    /* Высота Hero на мобильном: calc(100dvh - 44px) заполнит весь экран (за вычетом шапки 44px) */
+    /* и полностью скроет секцию с логотипами внизу при первом открытии (уйдет под срез экрана). */
+    /* Вы можете изменить это значение, например, на 80dvh, если захотите вернуть часть логотипов. */
+    min-height: calc(100svh - 44px);
+    /* --------------------------------------- */
+
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Равномерно распределяет контент по высоте */
+    box-sizing: border-box;
+  }
+
+  .torusLogoContainer {
+    /* Адаптивная высота 3D торуса на мобилке (СДЕЛАЛИ БОЛЬШЕ): плавно скейлится от 320px до 420px в зависимости от экрана */
+    height: clamp(400px, 48vh, 600px);
+    flex: none;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .torusLogoInner {
+    width: 100%;
+    height: 100%;
+  }
+
+  .leftContent {
+    padding: 24px 20px 0px 20px;
+    gap: 12px;
+  }
+
+  .rightText {
+    padding: 10px 20px 32px 20px;
+  }
+
+  .mobileButtons {
+    padding: 0 20px 24px 20px;
+    margin-top: 0;
+  }
+}

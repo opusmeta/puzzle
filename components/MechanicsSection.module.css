@@ -1,0 +1,283 @@
+.section {
+  width: 100%;
+  background-color: #1D1D1F;
+  --grid-size: 75px;
+  --grid-color: #272727;
+  --svg-width: 75%;
+  /* УПРАВЛЕНИЕ ШИРИНОЙ КАРТИНОК И СЕТКИ ЗДЕСЬ */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  --block-padding-left: clamp(38px, 3.5vw, 50px);
+}
+
+.dividerWrapper {
+  background-color: #1D1D1F;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+}
+
+.container {
+  padding: 0 0 250px 0;
+  /* No horizontal padding to allow lines to touch edges */
+}
+
+.columns {
+  display: flex;
+  width: 100%;
+  gap: 0;
+  position: relative;
+}
+
+/* Vertical divider between columns */
+.columns::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: -250px;
+  /* Extended to reach the next section through the container's padding */
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.05);
+  z-index: 3;
+}
+
+.columnLeft {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--block-padding-left);
+}
+
+.columnRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--block-padding-left);
+}
+
+.headerLineLeft {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.05);
+  margin-top: 0;
+  margin-left: calc(-1 * var(--block-padding-left));
+  margin-right: calc(-1 * var(--block-padding-left));
+  position: relative;
+  z-index: 2;
+}
+
+.headerLineRight {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.05);
+  margin-top: 0;
+  margin-left: calc(-1 * var(--block-padding-left));
+  margin-right: calc(-1 * var(--block-padding-left));
+  position: relative;
+  z-index: 2;
+}
+
+.svgWrapper {
+  margin-top: 200px;
+  /* Было 40px, увеличил для большего отступа сверху */
+  margin-bottom: 0;
+  /* Убрали отступ, чтобы грид обрезался ровно по SVG */
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.mechanicsSvg {
+  width: var(--svg-width);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.contentArea {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.gridHorizontals {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* Теперь обрезается ровно по низу svgWrapper */
+  left: calc(-1 * var(--block-padding-left));
+  right: calc(-1 * var(--block-padding-left));
+  background-image: linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 100% var(--grid-size);
+  border-bottom: 1px solid var(--grid-color);
+  /* Добавлена линия точно по нижней границе */
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gridVerticals {
+  position: absolute;
+  top: 0;
+  bottom: -250px;
+  /* Продолжает идти вниз через весь увеличенный отступ (padding) */
+  width: var(--svg-width);
+  left: 50%;
+  transform: translateX(-50%);
+  background-image: linear-gradient(to right, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) 100%;
+  background-position: left top;
+  background-repeat: round no-repeat;
+  /* MAGIC: stretches grid slightly so it perfectly fits a whole number of columns on ANY screen! */
+  border-right: 1px solid var(--grid-color);
+  /* Caps the right edge perfectly */
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding-top: 0;
+  }
+
+  .columns {
+    flex-direction: column;
+    gap: 120px;
+    /* Увеличили gap, так как убрали margin-bottom у svgWrapper */
+  }
+
+  .columns::after {
+    display: none;
+  }
+
+  .columnLeft,
+  .columnRight {
+    padding: 0;
+  }
+
+  .headerLineLeft,
+  .headerLineRight {
+    display: none;
+  }
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: clamp(20px, 2.5vw, 36px);
+  background-color: transparent;
+  position: relative;
+  z-index: 2;
+
+  min-height: clamp(160px, 14vw, 220px);
+  padding-top: clamp(24px, 2.5vw, 44px);
+  padding-bottom: clamp(24px, 2.5vw, 44px);
+}
+
+.columnLeft .block {
+  margin-left: calc(-1 * var(--block-padding-left));
+  margin-right: calc(-1 * var(--block-padding-left));
+  padding-left: var(--block-padding-left);
+  padding-right: var(--block-padding-left);
+  margin-top: 0;
+}
+
+.columnRight .block {
+  margin-left: calc(-1 * var(--block-padding-left));
+  margin-right: calc(-1 * var(--block-padding-left));
+  padding-left: var(--block-padding-left);
+  padding-right: var(--block-padding-left);
+  margin-top: 0;
+}
+
+@media (max-width: 1024px) {
+
+  .block,
+  .columnLeft .block,
+  .columnRight .block {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    /* Changed from inherited center to left-aligned */
+    gap: 24px;
+    margin: 0;
+    padding: 80px 20px 40px 20px;
+    /* Reverted to original mobile padding */
+    background-color: #1D1D1F;
+    /* Solid background to hide grid behind text */
+    border-top: 1px solid #343435;
+    /* Restored top border for separation */
+    border-bottom: 1px solid #343435;
+    /* Added bottom line for separation */
+    height: auto;
+    /* Prevents desktop fixed height from ruining mobile layout */
+  }
+
+  /* The first block (Price Provider) sits right under the MECHANICS divider, 
+     so it doesn't need its own top border (prevents double lines) */
+  .columnLeft .block {
+    border-top: none;
+  }
+}
+
+.title {
+  color: #FFFFFF;
+  font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+  font-weight: 500;
+  font-size: clamp(40px, 4.5vw, 70px);
+  line-height: clamp(36px, 4vw, 60px);
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: normal;
+}
+
+.description {
+  max-width: 420px;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'FoundryGridnik', var(--font-foundry), sans-serif;
+  font-size: clamp(14px, 1.3vw, 18px);
+  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 1200px) {
+  .title {
+    font-size: 38px;
+    line-height: 36px;
+    letter-spacing: -0.05em;
+  }
+}
+
+@media (max-width: 1024px) {
+  .description {
+    max-width: 100%;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 32px;
+    line-height: 30px;
+    letter-spacing: -0.05em;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .description {
+    font-size: 16px;
+    /* Smaller and more readable on mobile */
+  }
+
+  .mechanicsSvg {
+    width: 100%;
+    /* Make SVGs wider on mobile */
+    padding: 0 10px;
+    /* Slight padding so they don't exactly hit the bezel */
+  }
+}

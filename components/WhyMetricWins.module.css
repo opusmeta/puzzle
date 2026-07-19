@@ -1,0 +1,620 @@
+.section {
+  width: 100%;
+  background-color: #1D1D1F;
+  position: relative;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  clip-path: inset(0px -100vw 0px -100vw);
+}
+
+.heroSection {
+  position: relative;
+  width: 100%;
+  height: clamp(500px, 75vh, 900px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bgLines {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rotatingCross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+}
+
+.line1,
+.line2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300vw;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.line1 {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.line2 {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.title {
+  position: absolute;
+  top: clamp(20px, 4vw, 60px);
+  left: clamp(20px, 5vw, 80px);
+  color: #FFFFFF;
+  font-size: clamp(40px, 5vw, 64px);
+  font-family: 'FoundryGridnik', sans-serif;
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0;
+  z-index: 10;
+}
+
+.svgWrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  will-change: transform, opacity;
+  position: relative;
+  z-index: 5;
+}
+
+.globeCanvas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.mainSvgDesktop {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.mainSvgMobile {
+  width: 100%;
+  height: auto;
+  display: none;
+  position: relative;
+  z-index: 2;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  right: 40px;
+  /* Matches padding-bottom */
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  z-index: 30;
+  padding-bottom: 36px;
+  /* Подняли learn more и линию повыше от границы на 20px */
+}
+
+.learnMoreWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Увеличили с 2px до 8px для аккуратного отступа от линии */
+  width: fit-content;
+}
+
+.learnMore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.learnMore:hover {
+  opacity: 0.8;
+}
+
+.arrowSvg {
+  color: #84E0F7;
+  width: 15px;
+  height: 12px;
+  display: block;
+}
+
+.learnMoreText {
+  color: rgba(255, 255, 255, 0.4);
+  /* Slightly grey by default */
+  font-size: 16px;
+  font-family: 'FoundryGridnik', sans-serif;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.05em;
+  transition: color 0.4s ease;
+}
+
+.learnMore:hover .learnMoreText {
+  color: #ffffff;
+  /* Becomes white on hover */
+}
+
+.footerLine {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-top: 0;
+  /* Убрали верхний маргин (было 8px) для максимального приближения */
+}
+
+.footerLineInner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #84E0F7;
+}
+
+/* Reset original hover */
+.learnMore:hover {
+  opacity: 1;
+}
+
+.featuresList {
+  width: 100%;
+  margin-top: 0;
+  border-top: 1px solid #343435;
+  will-change: transform, opacity;
+  background-color: #1D1D1F;
+  position: relative;
+  z-index: 20;
+}
+
+.row {
+  width: 100%;
+  height: 107px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border-bottom: 1px solid #343435;
+  cursor: pointer;
+  overflow: hidden;
+  /* Initial state for GSAP staggered entrance */
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.bgLayers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Background Layers - positions controlled by JS using transform: scaleX and translateX */
+.layerBlue,
+.layerBeige,
+.layerOlive {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.layerBlue {
+  background-color: #84E0F7;
+  z-index: 1;
+}
+
+.layerBeige {
+  background-color: #FCFCF4;
+  z-index: 3;
+}
+
+.layerOlive {
+  background-color: #A3A46B;
+  z-index: 2;
+}
+
+/* Row Content Layers */
+.rowContentPassive,
+.rowContentActive {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(20px, 5vw, 80px);
+  padding-left: 0;
+}
+
+.rowContentPassive {
+  position: relative;
+  z-index: 5;
+}
+
+.rowContentActiveWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.rowContentActive {
+  background-color: transparent;
+  color: #1D1D1F;
+}
+
+.itemContainer {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  width: 100%;
+}
+
+/* Desktop: contentWrapper is a horizontal flex with ### first, title second */
+.contentWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+  gap: clamp(12px, 2vw, 28px);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.contentWrapper .placeholderContainer {
+  order: -1;
+  width: clamp(180px, 25vw, 450px);
+  flex-shrink: 0;
+}
+
+.iconContainer {
+  width: clamp(50px, 6vw, 80px);
+  height: 107px;
+  border-right: 1px solid #343435;
+  border-left: none;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.diagonalLine {
+  width: 150%;
+  height: 1px;
+  background-color: #343435;
+  transform: rotate(0deg);
+  /* Initial state for GSAP */
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.4s ease;
+}
+
+/* When active, the icons on the active layer should also be dark */
+.active .diagonalLine,
+.row:hover .diagonalLine {
+  background-color: rgba(29, 29, 31, 0.4);
+}
+
+.placeholderContainer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.placeholderText {
+  color: rgba(255, 255, 255, 0.15);
+  font-size: clamp(32px, 4vw, 56px);
+  font-family: 'FoundryGridnik', sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.activeDesc {
+  color: #1D1D1F;
+  font-size: clamp(11px, 1.3vw, 16px);
+  font-family: 'FoundryGridnik', sans-serif;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  transition-delay: 0.1s;
+  max-width: none;
+  line-height: 1.3;
+  border-left: 1px solid rgba(29, 29, 31, 0.4);
+  padding-left: 16px;
+}
+
+.textContainer {
+  position: relative;
+}
+
+.largeText {
+  font-size: clamp(22px, 3.8vw, 64px);
+  font-family: 'FoundryGridnik', sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.1;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rowContentPassive .largeText {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.rowContentActive .largeText {
+  color: #000000;
+}
+
+/* Hover States */
+.row:hover .activeDesc,
+.row.active .activeDesc {
+  opacity: 1;
+}
+
+.row:hover .largeText,
+.row.active .largeText {
+  transform: translateX(12px);
+}
+
+/* Fluid typography replaces 1200px and 1024px breakpoints */
+
+@media (max-width: 1100px) {
+  .container {
+    padding: 40px 0 0 0;
+    min-height: auto;
+  }
+
+  /* ── GPU LAYER CLEANUP ──
+   * Remove will-change / translateZ(0) that create permanent GPU layers.
+   * 5 rows × 3 wave layers + 10 wrappers + misc = ~37 layers eating VRAM.
+   * iPhone GPU has 256-512MB shared memory — layer overflow causes scroll
+   * stutter, stops, and teleports as the compositor evicts/recreates layers.
+   * Browser auto-promotes elements when JS actually animates them. */
+  .svgWrapper {
+    will-change: auto;
+  }
+
+  .featuresList {
+    will-change: auto;
+  }
+
+  .layerBlue,
+  .layerBeige,
+  .layerOlive {
+    will-change: auto;
+  }
+
+  .contentWrapper {
+    will-change: auto;
+    transform: none;
+  }
+
+  .heroSection {
+    height: auto;
+    min-height: auto;
+    padding: 24px 20px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bgLines {
+    display: block;
+    z-index: 0;
+  }
+
+  .title {
+    position: relative;
+    top: 0;
+    left: 0;
+    font-size: 40px;
+    line-height: 38px;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+  }
+
+  .mainSvgDesktop {
+    display: none;
+  }
+
+  .mainSvgMobile {
+    display: block;
+  }
+
+  .svgWrapper {
+    position: relative;
+    width: 96%;
+    max-width: 520px;
+    height: auto;
+    min-height: 200px;
+    padding: 0;
+    margin: 24px auto;
+    opacity: var(--wmw-mobile-opacity, 1);
+    transform: scale(var(--wmw-mobile-scale, 1));
+  }
+
+  .footer {
+    position: relative;
+    bottom: 0;
+    right: 0;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    align-self: flex-end;
+  }
+
+  .learnMoreWrapper {
+    gap: 4px;
+  }
+
+  .footerLine {
+    margin-top: 0;
+  }
+
+  .learnMoreText {
+    font-size: 14px;
+  }
+
+  .row {
+    height: auto;
+    min-height: 100px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .rowContentPassive,
+  .rowContentActiveWrapper {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rowContentPassive,
+  .rowContentActive {
+    display: grid;
+    grid-template-columns: clamp(50px, 12vw, 80px) 1fr;
+    grid-template-rows: auto 1fr;
+    padding: 0;
+    height: 100%;
+    align-items: start;
+  }
+
+  .itemContainer {
+    display: contents;
+  }
+
+  .contentWrapper {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    width: 100%;
+    height: 100%;
+    align-items: start;
+  }
+
+  .iconContainer {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 100%;
+    height: 100%;
+    border-left: none;
+    border-right: 1px solid #343435;
+    border-top: none;
+    border-bottom: none;
+    margin-top: 0;
+    --line-color: #343435;
+    background: linear-gradient(to bottom left, transparent calc(50% - 1.2px), var(--line-color) calc(50% - 0.8px), var(--line-color) calc(50% + 0.8px), transparent calc(50% + 1.2px));
+  }
+
+  .row.active .iconContainer,
+  .row:hover .iconContainer {
+    --line-color: rgba(29, 29, 31, 0.4);
+  }
+
+  .diagonalLine {
+    display: none;
+  }
+
+  .textContainer {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 24px 20px 8px 24px;
+  }
+
+  .largeText {
+    font-size: 26px;
+    white-space: normal;
+    line-height: 1.1;
+    max-width: 180px;
+    transform: none; /* Remove translateZ(0) — saves 10 GPU layers (5 rows × 2) */
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .rowContentPassive .largeText {
+    color: #FFFFFF;
+  }
+
+  .placeholderContainer {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0 20px 24px 24px;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .placeholderText {
+    display: block;
+    line-height: 1;
+    font-size: clamp(28px, 7vw, 40px);
+    letter-spacing: -0.04em;
+    color: rgba(255, 255, 255, 0.15);
+    white-space: normal;
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .activeDesc {
+    display: block;
+    opacity: 1;
+    color: #1D1D1F;
+    max-width: 200px;
+    white-space: normal;
+    font-size: 13px;
+    line-height: 1.3;
+    padding: 0 0 0 12px;
+    border-left: 1px solid rgba(29, 29, 31, 0.4);
+  }
+
+  .row:hover .activeDesc,
+  .row.active .activeDesc {
+    color: inherit;
+    opacity: 1;
+  }
+
+}

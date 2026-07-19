@@ -1,0 +1,91 @@
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.interactiveGroup {
+  cursor: pointer;
+}
+
+/* Animations */
+.animates {
+  transition: fill 0.3s ease, stroke 0.3s ease, opacity 0.3s ease;
+}
+
+/* --- Negative (Minus) Row --- */
+.minusRowActive .boxFill {
+  fill: #84E0F7;
+}
+.minusRowInactive .boxFill {
+  fill: transparent;
+}
+
+.minusRowActive .rowFill {
+  fill: #84E0F7;
+}
+.minusRowInactive .rowFill {
+  fill: transparent;
+}
+
+.minusRowActive .strokeIcon {
+  stroke: #1D1D1F;
+}
+.minusRowInactive .strokeIcon {
+  stroke: #84E0F7;
+}
+
+.minusRowActive .fillIcon {
+  fill: #1D1D1F;
+}
+.minusRowInactive .fillIcon {
+  fill: #84E0F7;
+}
+
+.minusRowActive .text {
+  fill: #1D1D1F; /* Black text on cyan background */
+  opacity: 1;
+}
+.minusRowInactive .text {
+  fill: #84E0F7; /* Cyan text on transparent background */
+  opacity: 0.5;
+}
+
+
+/* --- Positive (Plus) Row --- */
+.plusRowActive .boxFill {
+  fill: #84E0F7;
+}
+.plusRowInactive .boxFill {
+  fill: transparent;
+}
+
+.plusRowActive .rowFill {
+  fill: #84E0F7;
+}
+.plusRowInactive .rowFill {
+  fill: transparent;
+}
+
+.plusRowActive .strokeIcon {
+  stroke: #1D1D1F;
+}
+.plusRowInactive .strokeIcon {
+  stroke: #84E0F7;
+}
+
+.plusRowActive .fillIcon {
+  fill: #1D1D1F;
+}
+.plusRowInactive .fillIcon {
+  fill: #84E0F7;
+}
+
+.plusRowActive .text {
+  fill: #1D1D1F; /* Black text on cyan background */
+  opacity: 1;
+}
+.plusRowInactive .text {
+  fill: #84E0F7; /* Cyan text on transparent background */
+  opacity: 0.5;
+}

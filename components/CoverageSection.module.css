@@ -1,0 +1,340 @@
+.section {
+  /* --- DESIGN SETTINGS --- */
+  --card-h: clamp(320px, 38vw, 520px);
+  /* Card height — fluid */
+  --card-p: clamp(16px, 2.5vw, 24px);
+  /* Card padding — fluid */
+  --anim-size: clamp(54px, 5vw, 68px);
+  /* Animation box size */
+  --cross-w: clamp(75px, 7vw, 95px);
+  /* Cross lines length */
+  --logo-size: clamp(28px, 3.5vw, 44px);
+  /* Crypto icons size */
+  --title-size: clamp(20px, 2.5vw, 32px);
+  /* Card title font size */
+  /* 
+   * ТУТ НАСТРАИВАЕТСЯ ШИРИНА КАРТОЧЕК:
+   * Чем БОЛЬШЕ боковые отступы (--side-line-w), тем УЖЕ становятся сами карточки в центре.
+   * Если увеличить 80px например до 200px, карточки сожмутся к центру, 
+   * а заголовок АВТОМАТИЧЕСКИ сдвинется вместе с ними из-за формулы в .titleWrapper.
+   */
+  --side-line-w: clamp(0px, calc(6vw - 20px), 60px);
+  /* ----------------------- */
+
+  width: 100%;
+  margin-top: calc(-1 * var(--wmw-move-distance, 0px) + clamp(140px, 16vw, 240px));
+  /* Unified mathematics: Neutralizes the 'void' from the previous section's pin animation */
+  background-color: #1D1D1F;
+  background-size: 40px 40px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.container {
+  width: 100%;
+  padding-top: 0px;
+}
+
+.titleWrapper {
+  /* 
+   * ТУТ НАСТРАИВАЕТСЯ ОТСТУП ЗАГОЛОВКА СЛЕВА:
+   * var(--side-line-w) - это ширина боковой линии до карточек.
+   * Если хочешь прижать текст левее, можешь вообще убрать `+ 10px` 
+   * или даже сделать `calc(var(--side-line-w) - 10px)`
+   */
+  padding-left: calc(var(--side-line-w) + -20px);
+  padding-right: clamp(16px, 3vw, 20px);
+}
+
+.title {
+  color: #FFFFFF;
+  font-size: clamp(32px, 6vw, 64px);
+  font-family: 'FoundryGridnik', sans-serif;
+  font-weight: 500;
+
+  /* ТУТ НАСТРАИВАЕТСЯ ОТСТУП ЗАГОЛОВКА СВЕРХУ (до предыдущей секции) */
+  margin-top: clamp(60px, 6vw, 100px);
+
+  /* ТУТ НАСТРАИВАЕТСЯ ОТСТУП ЗАГОЛОВКА СНИЗУ (до карточек) */
+  /* Было clamp(40px, 5vw, 80px), я сделал его меньше, чтобы текст был ниже */
+  margin-bottom: clamp(20px, 3vw, 40px);
+
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.grid {
+  display: flex;
+  width: 100%;
+  border-top: 1px solid #343435;
+  position: relative;
+  z-index: 2;
+}
+
+.sideLine {
+  width: var(--side-line-w);
+  min-width: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-left: 1px solid #343435;
+  border-right: 1px solid #343435;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  /* ТУТ НАСТРАИВАЕТСЯ ВЫСОТА ГОРИЗОНТАЛЬНОЙ ПЕРЕМЫЧКИ */
+  /* Первое значение (36px) - это отступ снизу (и сверху). */
+  /* Раньше было 24px. Сейчас 36px, чтобы выровнять с высотой голубых полос. */
+  /* Сделай 40px или больше, чтобы поднять её ещё выше. */
+  padding: 34px 0;
+
+  align-items: center;
+  overflow: hidden;
+}
+
+.sideLineIndicator {
+  width: calc(100% - 2px);
+  height: 1px;
+  background-color: #343435;
+}
+
+.cardsContainer {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  min-width: 0;
+}
+
+.card {
+  height: var(--card-h);
+  border-right: 1px solid #343435;
+  padding: var(--card-p);
+
+  /* 
+   * ТУТ НАСТРАИВАЕТСЯ ВЫСОТА ТЕКСТА С ЛОГОТИПАМИ СНИЗУ:
+   * 36px - это высота самой нижней цветной полосы (чтобы текст на нее не залезал).
+   * var(--card-p) - это отступ от полосы до текста. 
+   * Если хочешь опустить текст ЕЩЕ НИЖЕ (ближе к цветной полосе), 
+   * можешь убрать `var(--card-p)` и написать просто `10px` или `0px`:
+   * padding-bottom: calc(10px + 36px); 
+   */
+  padding-bottom: calc(var(--card-p) + 35px);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background-color: #1D1D1F;
+}
+
+.cardHeader {
+  position: relative;
+  z-index: 2;
+}
+
+.riveWrapper {
+  width: var(--anim-size);
+  height: var(--anim-size);
+  border: 1px solid #FCFCF4;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.riveContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.riveIcon {
+  width: 100%;
+  height: 100%;
+}
+
+.iconCross1,
+.iconCross2 {
+  position: absolute;
+  width: var(--cross-w);
+  height: 1px;
+  background-color: rgba(52, 52, 53, 0.5);
+  top: 50%;
+  left: 50%;
+}
+
+.iconCross1 {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.iconCross2 {
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+}
+
+.smallIconsRow {
+  display: flex;
+  align-items: center;
+  /* 
+   * ТУТ НАСТРАИВАЕТСЯ ОТСТУП ОТ ИКОНОК ДО ТЕКСТА:
+   * Чем меньше это значение, тем НИЖЕ будут иконки (ближе к тексту).
+   * Было clamp(16px, 2.5vw, 32px), я уменьшил, чтобы они опустились ниже.
+   */
+  margin-bottom: clamp(8px, 1.5vw, 20px);
+}
+
+.smallIconBox {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border: 1px solid #343435;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #1D1D1F;
+  overflow: hidden;
+}
+
+.smallIconBox:not(:last-child) {
+  border-right: none;
+}
+
+.smallIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0;
+  transform: scale(1.15);
+  /* make logos larger AND push the SVG's hardcoded border out of view */
+}
+
+.cardTitle {
+  color: #FFFFFF;
+  font-size: var(--title-size);
+  font-family: 'FoundryGridnik', sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+  /* Убрал отступ снизу, чтобы текст мог опуститься максимально низко */
+  text-transform: uppercase;
+  white-space: normal;
+  /* Allow wrapping to prevent squeezing/clipping */
+}
+
+.diagonalBg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Cline x1='100%25' y1='0' x2='0' y2='100%25' stroke='%23343435' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.bottomBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  z-index: 1;
+  border-top: 1px solid #343435;
+  overflow: hidden;
+}
+
+.mobileBreakOnly {
+  display: none;
+}
+
+/* 2-column grid for medium screens */
+@media (max-width: 1440px) {
+  .cardsContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    border-bottom: 1px solid #343435;
+  }
+
+  .card:nth-child(2n) {
+    border-right: none;
+  }
+
+  .card:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+}
+
+/* Mobile adjustments to match layout alignment and custom vertical spacings */
+@media (max-width: 768px) {
+  .mobileBreakOnly {
+    display: block;
+  }
+
+  .titleWrapper {
+    padding-left: 20px;
+    /* Выравниваем заголовок по левой границе в 20px */
+    padding-right: 20px;
+    padding-top: 48px;
+    /* Balanced space above title */
+    padding-bottom: 24px;
+    /* Tighter space below title to align with Screen 2 */
+  }
+
+  .title {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 32px;
+  }
+
+  .sideLine {
+    display: none;
+    /* Полностью скрываем десктопные боковые блоки и убираем двойные границы */
+  }
+
+  .grid {
+    padding: 0;
+    /* Убираем боковые отступы, чтобы карточки растянулись до внешних границ mainFrame */
+  }
+
+  .cardsContainer {
+    border-left: none;
+    /* Убираем лишнюю левую линию (карточки теперь упираются в границу mainFrame) */
+    border-right: none;
+    /* Убираем лишнюю правую линию (карточки теперь упираются в границу mainFrame) */
+  }
+
+  .cardTitle {
+    /* --- НАСТРОЙКА РАЗМЕРА ТЕКСТА КАРТОЧЕК НА МОБИЛЬНОМ --- */
+    /* Уменьшили размер, чтобы длинные названия (MAJORS + TOKENIZED и т.д.) красиво помещались */
+    font-size: clamp(14px, 4.2vw, 17px);
+    /* Увеличили межстрочный интервал (line-height), чтобы текст в две строки читался просторнее */
+    line-height: 1.3;
+    /* ----------------------------------------------------- */
+  }
+
+  .smallIconBox {
+    /* --- НАСТРОЙКА РАЗМЕРА ЛОГОТИПОВ НА МОБИЛЬНОМ --- */
+    /* Сделали логотипы чуть больше (на десктопе/мобильном по умолчанию было 28px) */
+    width: 32px;
+    height: 32px;
+  }
+
+  .smallIconsRow {
+    /* --- НАСТРОЙКА ОТСТУПА ОТ ЛОГОТИПОВ ДО ТЕКСТА НА МОБИЛЬНОМ --- */
+    /* Увеличили отступ от иконок криптовалют до текста названия карточки (было 12px) */
+    margin-bottom: 20px;
+  }
+}
