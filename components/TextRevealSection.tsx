@@ -8,16 +8,20 @@ import { useGSAP } from '@gsap/react';
 import styles from './TextRevealSection.module.css';
 import SectionDivider from './SectionDivider';
 
+import { useTranslation } from './LanguageContext';
+
 gsap.registerPlugin(ScrollTrigger);
 
-const LINES = [
-  "SAME MODELS,",
-  "SAME OUTPUT,",
-  "JUST A SMALLER",
-  "BILL"
-];
-
 export default function TextRevealSection() {
+  const { t } = useTranslation();
+  const lines = [
+    t('textreveal.line1'),
+    t('textreveal.line2'),
+    t('textreveal.line3'),
+    t('textreveal.line4')
+  ];
+  const savingsWord = t('textreveal.savings');
+
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
@@ -37,8 +41,6 @@ export default function TextRevealSection() {
   useGSAP(() => {
     if (!sectionRef.current || !containerRef.current) return;
 
-
-    
     // Create the main scroll timeline for the curtain and text wave
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -89,7 +91,7 @@ export default function TextRevealSection() {
     <div ref={containerRef}>
       <section ref={sectionRef} className={styles.section}>
       <div className={styles.textContainer}>
-        {LINES.map((line, lineIdx) => (
+        {lines.map((line, lineIdx) => (
           <div key={lineIdx} className={styles.line}>
             {line.split(' ').map((word, wordIdx) => (
               <div key={wordIdx} className={styles.word}>
@@ -109,7 +111,7 @@ export default function TextRevealSection() {
             <Image 
               src="/side_blocks_lb_left.svg" 
               alt="" 
-              width={30} 
+              width={34} 
               height={16} 
               className={styles.cornerLeft} 
             />
@@ -117,7 +119,7 @@ export default function TextRevealSection() {
             
             {/* Base dark text */}
             <div className={`${styles.correctionTextBase} ${styles.paddedContainer}`}>
-              {"SAVINGS".split('').map((char, i) => (
+              {savingsWord.split('').map((char, i) => (
                 <span key={i} className={styles.letter}>
                   {char}
                 </span>
@@ -126,7 +128,7 @@ export default function TextRevealSection() {
 
             {/* Colored overlay text */}
             <div className={`${styles.correctionTextColored} ${styles.paddedContainer}`} ref={coloredCorrectionRef}>
-              {"SAVINGS".split('').map((char, i) => (
+              {savingsWord.split('').map((char, i) => (
                 <span key={`col-${i}`} className={styles.letter}>
                   {char}
                 </span>

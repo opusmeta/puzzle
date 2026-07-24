@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from './LanguageContext';
 
 /*
  * OUR NETWORK — infrastructure HUD in the site's cyan style.
@@ -38,14 +39,15 @@ function ModelNode({ cx, cy, label1, label2 }: { cx: number; cy: number; label1:
 }
 
 export default function RightSideMechanicsSVG(props: React.SVGProps<SVGSVGElement>) {
+  const { t } = useTranslation();
   const segs = Array.from({ length: 24 });
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 842" fill="none" className={props.className}>
       {/* header tabs */}
       <path fill={C} d="M1 0h214.5v25H1z" />
-      <text x="108" y="17" fill={BG} fontFamily={F} fontSize="11" letterSpacing="0.15em" textAnchor="middle">NETWORK</text>
+      <text x="108" y="17" fill={BG} fontFamily={F} fontSize="11" letterSpacing="0.15em" textAnchor="middle">{t('mechanics.svg.network')}</text>
       <path stroke={C} d="M215 .5h213.5v24H215z" />
-      <text x="322" y="17" fill={C} fontFamily={F} fontSize="11" letterSpacing="0.15em" textAnchor="middle">VOLUME RATES</text>
+      <text x="322" y="17" fill={C} fontFamily={F} fontSize="11" letterSpacing="0.15em" textAnchor="middle">{t('mechanics.svg.volumeRates')}</text>
 
       {/* model pool */}
       <rect x="12" y="64" width="406" height="152" stroke={C} strokeWidth="0.75" fill="none" />
@@ -56,7 +58,7 @@ export default function RightSideMechanicsSVG(props: React.SVGProps<SVGSVGElemen
 
       {/* rail down */}
       <path d="M215 216 V300" stroke={DIM} strokeWidth="0.75" fill="none" />
-      <text x="230" y="262" fill={GRAY} fontFamily={F} fontSize="8.5" letterSpacing="0.12em">RAW CAPACITY / 1-5S DISPATCH</text>
+      <text x="230" y="262" fill={GRAY} fontFamily={F} fontSize="8.5" letterSpacing="0.12em">{t('mechanics.svg.rawCapacity')}</text>
       <circle r="2" fill={C}>
         <animateMotion dur="2.5s" repeatCount="indefinite" path="M215 216 V300" />
       </circle>
@@ -72,14 +74,14 @@ export default function RightSideMechanicsSVG(props: React.SVGProps<SVGSVGElemen
           <animate attributeName="r" values="26;30;26" dur="4s" repeatCount="indefinite" />
         </circle>
       </g>
-      <text x="118" y="336" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.1em">ROUTE</text>
-      <text x="270" y="336" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.1em">RETRY</text>
-      <text x="118" y="428" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.1em">QUEUE</text>
-      <text x="258" y="428" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.1em">VALIDATE</text>
+      <text x="118" y="336" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.1em">{t('mechanics.svg.route')}</text>
+      <text x="270" y="336" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.1em">{t('mechanics.svg.retry')}</text>
+      <text x="118" y="428" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.1em">{t('mechanics.svg.queue')}</text>
+      <text x="258" y="428" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.1em">{t('mechanics.svg.validate')}</text>
 
       {/* meters */}
-      <text x="12" y="524" fill={GRAY} fontFamily={F} fontSize="9" letterSpacing="0.15em">THROUGHPUT</text>
-      <text x="418" y="524" fill={C} fontFamily={F} fontSize="9" letterSpacing="0.1em" textAnchor="end">UP TO 30,000 RPM</text>
+      <text x="12" y="524" fill={GRAY} fontFamily={F} fontSize="9" letterSpacing="0.15em">{t('mechanics.svg.throughput')}</text>
+      <text x="418" y="524" fill={C} fontFamily={F} fontSize="9" letterSpacing="0.1em" textAnchor="end">{t('mechanics.svg.rpm')}</text>
       <g>
         {segs.map((_, i) => (
           <rect key={i} x={12 + i * 17} y={534} width={11} height={16} fill={C} opacity={0.25}>
@@ -93,19 +95,19 @@ export default function RightSideMechanicsSVG(props: React.SVGProps<SVGSVGElemen
           </rect>
         ))}
       </g>
-      <text x="12" y="592" fill={GRAY} fontFamily={F} fontSize="9" letterSpacing="0.15em">UPTIME</text>
+      <text x="12" y="592" fill={GRAY} fontFamily={F} fontSize="9" letterSpacing="0.15em">{t('mechanics.svg.uptime')}</text>
       <text x="418" y="592" fill={C} fontFamily={F} fontSize="9" letterSpacing="0.1em" textAnchor="end">99.99%</text>
       <rect x="12" y="602" width="406" height="10" stroke={DIM} strokeWidth="0.75" fill="none" />
       <rect x="14" y="604" width="400" height="6" fill={C} opacity="0.85" />
 
       {/* billing strip */}
       <rect x="12" y="656" width="406" height="34" stroke={C} strokeWidth="0.75" fill="none" />
-      <text x="26" y="678" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.12em">POST-PAID BILLING</text>
+      <text x="26" y="678" fill={C} fontFamily={F} fontSize="12" letterSpacing="0.12em">{t('mechanics.svg.postPaidBilling')}</text>
       <circle cx="398" cy="673" r="3.5" fill={C}>
         <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite" />
       </circle>
-      <text x="12" y="712" fill={GRAY} fontFamily={F} fontSize="8.5" letterSpacing="0.1em">BUILT FOR PRODUCTION TRAFFIC. PAY AFTER USAGE —</text>
-      <text x="12" y="726" fill={GRAY} fontFamily={F} fontSize="8.5" letterSpacing="0.1em">NO PREPAY, NO LOCK-IN.</text>
+      <text x="12" y="712" fill={GRAY} fontFamily={F} fontSize="8.5" letterSpacing="0.1em">{t('mechanics.svg.builtTraffic')}</text>
+      <text x="12" y="726" fill={GRAY} fontFamily={F} fontSize="8.5" letterSpacing="0.1em">{t('mechanics.svg.noPrepay')}</text>
 
       {/* live traffic sparkline */}
       <rect x="12" y="748" width="406" height="82" stroke={DIM} strokeWidth="0.75" fill="none" />
@@ -120,7 +122,7 @@ export default function RightSideMechanicsSVG(props: React.SVGProps<SVGSVGElemen
       <circle r="2.5" fill={C}>
         <animateMotion dur="7s" repeatCount="indefinite" path="M26 796 L70 782 L114 790 L158 772 L202 786 L246 778 L290 792 L334 770 L378 780 L404 764" />
       </circle>
-      <text x="26" y="766" fill={GRAY} fontFamily={F} fontSize="8" letterSpacing="0.15em">LIVE TRAFFIC</text>
+      <text x="26" y="766" fill={GRAY} fontFamily={F} fontSize="8" letterSpacing="0.15em">{t('mechanics.svg.liveTraffic')}</text>
     </svg>
   );
 }

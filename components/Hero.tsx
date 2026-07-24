@@ -9,6 +9,8 @@ import ScrambleText from './ScrambleText';
 import ShinyButton from './ShinyButton';
 import { IconHover3D } from './ui/icon-3d-hover';
 
+import { useTranslation } from './LanguageContext';
+
 const PuzzleScene = dynamic(() => import('./PuzzleScene'), { ssr: false });
 import styles from './Hero.module.css';
 import shinyStyles from './ShinyButton.module.css';
@@ -19,6 +21,7 @@ export default function Hero() {
   const sectionRef   = useRef<HTMLElement>(null);
   const logoInnerRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 768);
@@ -60,15 +63,15 @@ export default function Hero() {
       {/* Left content */}
       <div className={styles.leftContent}>
         <p className={styles.title}>
-          <ScrambleText text="Run Nano" trigger="scroll" characters="letters" delay={0} speed={2.5} /><br />
-          <ScrambleText text="Banana & Veo" trigger="scroll" characters="letters" delay={150} speed={2.5} /><br />
-          <ScrambleText text="via one API" trigger="scroll" characters="letters" delay={300} speed={2.5} />
+          <ScrambleText text={t('hero.title.line1')} trigger="scroll" characters="letters" delay={0} speed={2.5} /><br />
+          <ScrambleText text={t('hero.title.line2')} trigger="scroll" characters="letters" delay={150} speed={2.5} /><br />
+          <ScrambleText text={t('hero.title.line3')} trigger="scroll" characters="letters" delay={300} speed={2.5} />
         </p>
         <div className={styles.desktopButtons}>
           <Link href="/docs" className={styles.iconLink}>
             <IconHover3D
-              heading="Docs"
-              text="Quickstart guides, API reference, and SDK integration examples. Everything you need to go from zero to production."
+              heading={t('hero.docs.title')}
+              text={t('hero.docs.desc')}
             />
           </Link>
         </div>
@@ -76,17 +79,17 @@ export default function Hero() {
 
       {/* Right text */}
       <div className={styles.rightText}>
-        <ScrambleText text="Same models. Same output." trigger="scroll" characters="letters" delay={200} speed={2.5} /><br />
-        <ScrambleText text="One endpoint. A fraction" trigger="scroll" characters="letters" delay={350} speed={2.5} /><br />
-        <ScrambleText text="of the cost." trigger="scroll" characters="letters" delay={500} speed={2.5} />
+        <ScrambleText text={t('hero.right.line1')} trigger="scroll" characters="letters" delay={200} speed={2.5} /><br />
+        <ScrambleText text={t('hero.right.line2')} trigger="scroll" characters="letters" delay={350} speed={2.5} /><br />
+        <ScrambleText text={t('hero.right.line3')} trigger="scroll" characters="letters" delay={500} speed={2.5} />
       </div>
 
       {/* Mobile buttons (rendered below rightText via flex order) */}
       <div className={styles.mobileButtons}>
         <Link href="/docs" className={styles.iconLink}>
           <IconHover3D
-            heading="Docs"
-            text="Quickstart guides, API reference, and SDK integration examples. Everything you need to go from zero to production."
+            heading={t('hero.docs.title')}
+            text={t('hero.docs.desc')}
           />
         </Link>
       </div>

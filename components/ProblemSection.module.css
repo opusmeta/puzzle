@@ -441,14 +441,10 @@
   .cardText {
     font-family: 'Inter', var(--font-inter), sans-serif;
     font-weight: 400;
-    font-size: 29px;
-    /* EXACT CUSTOM DEVTOOLS SIZE */
-    line-height: 30px;
-    /* EXACT CUSTOM DEVTOOLS LINE-HEIGHT */
+    font-size: clamp(20px, 6vw, 29px);
+    line-height: 1.25;
     letter-spacing: -0.03em;
-    /* EXACT CUSTOM DEVTOOLS LETTER-SPACING */
-    max-width: 350px;
-    /* EXACT CUSTOM DEVTOOLS MAX-WIDTH */
+    max-width: 100%;
   }
 
   .cardTextSmall {

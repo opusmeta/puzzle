@@ -31,13 +31,13 @@ export default function Home() {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => setIsExiting(true), 400);
+          setTimeout(() => setIsExiting(true), 200);
           return 100;
         }
         const inc = Math.floor(Math.random() * 8) + 4; // fast and dynamic load
         return Math.min(prev + inc, 100);
       });
-    }, 70);
+    }, 30);
 
     return () => clearInterval(interval);
   }, [isCornersReady]);

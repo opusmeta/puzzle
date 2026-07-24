@@ -1,0 +1,198 @@
+/* ============================================================
+   The Setup — card animations (SVG replacement for Rive)
+   Visual language: thin #84E0F7 strokes, #343435 guides,
+   hollow square anchors, dotted textures, slow calm motion.
+   ============================================================ */
+
+.svgRoot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- shared ---------- */
+
+.spin30 {
+  animation: sa-spin 30s linear infinite;
+}
+
+.spin45rev {
+  animation: sa-spin 45s linear infinite reverse;
+}
+
+.dashFlow {
+  animation: sa-dash 24s linear infinite;
+}
+
+.dashFlowRev {
+  animation: sa-dash 24s linear infinite reverse;
+}
+
+@keyframes sa-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sa-dash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 800; }
+}
+
+.pulse,
+.pulseD1,
+.pulseD2,
+.pulseD3,
+.pulseD4 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa-pulse 3.2s ease-in-out infinite;
+}
+
+.pulseD1 { animation-delay: 0.4s; }
+.pulseD2 { animation-delay: 0.8s; }
+.pulseD3 { animation-delay: 1.2s; }
+.pulseD4 { animation-delay: 1.6s; }
+
+@keyframes sa-pulse {
+  0%   { transform: scale(1);   opacity: 0.75; }
+  50%  { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1);   opacity: 0.75; }
+}
+
+.floatA,
+.floatB,
+.floatC {
+  animation: sa-float 7s ease-in-out infinite;
+}
+
+.floatB { animation-delay: 2.2s; }
+.floatC { animation-delay: 4.4s; }
+
+@keyframes sa-float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-14px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- card 01 : the cost dial ---------- */
+
+/* needle sweeps up the dial and holds — cost only climbs */
+.sweep {
+  animation: sa-sweep 9s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes sa-sweep {
+  0%   { transform: rotate(-64deg); }
+  38%  { transform: rotate(24deg); }
+  52%  { transform: rotate(18deg); }
+  78%  { transform: rotate(64deg); }
+  100% { transform: rotate(-64deg); }
+}
+
+/* request dot rides outward along the needle, again and again */
+.rideOut {
+  animation: sa-ride 3s cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+
+@keyframes sa-ride {
+  0%   { transform: translateY(0); opacity: 0; }
+  12%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: translateY(-332px); opacity: 0; }
+}
+
+/* dial ticks light up in sequence */
+.tick1, .tick2, .tick3, .tick4, .tick5 {
+  animation: sa-tick 6s ease-in-out infinite;
+}
+
+.tick2 { animation-delay: 1.2s; }
+.tick3 { animation-delay: 2.4s; }
+.tick4 { animation-delay: 3.6s; }
+.tick5 { animation-delay: 4.8s; }
+
+@keyframes sa-tick {
+  0%, 55%, 100% { fill: #1d1d1f; }
+  12%, 40% { fill: #84e0f7; }
+}
+
+/* ---------- card 02 : the maintenance loop ---------- */
+
+.orbitFast {
+  animation: sa-spin 18s linear infinite;
+}
+
+.orbitSlowRev {
+  animation: sa-spin 28s linear infinite reverse;
+}
+
+/* inner cluster dots blink one after another — servers demanding care */
+.core1, .core2, .core3, .core4 {
+  animation: sa-core 4s ease-in-out infinite;
+}
+
+.core2 { animation-delay: 1s; }
+.core3 { animation-delay: 2s; }
+.core4 { animation-delay: 3s; }
+
+@keyframes sa-core {
+  0%, 100% { opacity: 0.45; }
+  25% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* pressure bands drifting inward from the sides */
+.pressL1, .pressL2, .pressL3,
+.pressR1, .pressR2, .pressR3 {
+  animation: sa-press 6s ease-in-out infinite;
+}
+
+.pressL2, .pressR2 { animation-delay: 1.5s; }
+.pressL3, .pressR3 { animation-delay: 3s; }
+
+@keyframes sa-press {
+  0%   { opacity: 0.15; }
+  45%  { opacity: 0.85; }
+  100% { opacity: 0.15; }
+}
+
+/* ---------- card 03 : the third option ---------- */
+
+/* the two "all-or-nothing" circles breathe in opposite phase */
+.breatheA,
+.breatheB {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa-breathe 8s ease-in-out infinite;
+}
+
+.breatheB { animation-delay: 4s; }
+
+@keyframes sa-breathe {
+  0%   { transform: scale(1); opacity: 0.55; }
+  50%  { transform: scale(1.035); opacity: 0.95; }
+  100% { transform: scale(1); opacity: 0.55; }
+}
+
+/* the third option ripples out from the intersection */
+.ripple1, .ripple2, .ripple3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa-ripple 5s linear infinite;
+}
+
+.ripple2 { animation-delay: 1.66s; }
+.ripple3 { animation-delay: 3.33s; }
+
+@keyframes sa-ripple {
+  0%   { transform: scale(0.25); opacity: 0; }
+  18%  { opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.corePulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sa-pulse 3.2s ease-in-out infinite;
+}

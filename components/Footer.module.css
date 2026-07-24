@@ -255,3 +255,25 @@
     display: block;
   }
 }
+
+@media (max-width: 540px) {
+  .linksArea {
+    grid-template-columns: 1fr;
+  }
+
+  .column {
+    border-right: none;
+    border-bottom: 1px solid #343435;
+    padding: 24px 20px;
+    gap: 24px;
+  }
+
+  .column:last-child {
+    border-bottom: none;
+  }
+
+  .column:nth-child(3) {
+    grid-column: auto;
+    border-top: none;
+  }
+}

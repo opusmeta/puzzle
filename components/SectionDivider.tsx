@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import styles from './SectionDivider.module.css';
 
 interface SectionDividerProps {
@@ -12,18 +11,18 @@ export default function SectionDivider({ title }: SectionDividerProps) {
       <span className={styles.title}>{title}</span>
       <div className={styles.line} />
       
-      <Image 
+      <img 
         src="/side_blocks_lb_left.svg" 
         alt="" 
-        width={15} 
-        height={8} 
+        width="21" 
+        height="10" 
         className={styles.blockLeft} 
       />
-      <Image 
+      <img 
         src="/side_blocks_lb_right.svg" 
         alt="" 
-        width={15} 
-        height={8} 
+        width="21" 
+        height="10" 
         className={styles.blockRight} 
       />
     </div>

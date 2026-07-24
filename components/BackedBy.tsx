@@ -1,3 +1,4 @@
+import { useTranslation } from './LanguageContext';
 import SectionDivider from './SectionDivider';
 import ScrambleText from './ScrambleText';
 import styles from './BackedBy.module.css';
@@ -10,12 +11,14 @@ const MODELS = [
 ];
 
 export default function BackedBy() {
+  const { t } = useTranslation();
+
   return (
     <section className={styles.section}>
 
       {/* Top Divider with Title */}
       <div className={styles.dividerWrapper}>
-        <SectionDivider title="Powered by Google models" />
+        <SectionDivider title={t('backed.by')} />
       </div>
 
       {/* Model names */}

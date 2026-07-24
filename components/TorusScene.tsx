@@ -402,7 +402,9 @@ export default function TorusScene({
         // modern phones (iPhone DPR is 3, Android typically 2.5–3.5). Bloom and
         // SMAA stay disabled on mobile so the extra fragment work is bounded.
         const pr = window.devicePixelRatio || 1;
-        const maxPR = isMobile ? 1.5 : 2.0;
+        // Mobile cap raised 1.5 -> 2.5: DPR-3 phones rendered at half density
+        // and the upscale looked blurry (see PuzzleScene).
+        const maxPR = isMobile ? 2.5 : 2.0;
         const cappedPR = Math.min(pr, maxPR);
         renderer.setPixelRatio(cappedPR);
 
@@ -420,7 +422,7 @@ export default function TorusScene({
         const renderTarget = new THREE.WebGLRenderTarget(cw, ch, {
             type: THREE.HalfFloatType,
             format: THREE.RGBAFormat,
-            samples: isMobile ? 0 : 4 // Use MSAA on desktop
+            samples: 4 // MSAA 4x everywhere — nearly free on tile-based mobile GPUs, kills wireframe aliasing
         });
 
         const renderScene = new RenderPass(scene, camera);
@@ -600,9 +602,10 @@ export default function TorusScene({
 
                 const curDPR = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
 
-                // Cap at 2.0 to prevent GPU wipeouts on huge monitors or 500% zoom,
-                // but allow it to exceed initDPR so zooming IN keeps lines 1-pixel crisp.
-                let effectivePR = Math.min(curDPR, 2.0);
+                // Cap to maxPR (2.0 desktop / 2.5 mobile) to prevent GPU wipeouts
+                // on huge monitors or 500% zoom, but allow it to exceed initDPR
+                // so zooming IN keeps lines 1-pixel crisp.
+                let effectivePR = Math.min(curDPR, maxPR);
 
                 // Cap framebuffer to init-time physical resolution to prevent GPU wipeouts on huge monitors
                 const proposedFBW = curRw * effectivePR;
@@ -616,8 +619,11 @@ export default function TorusScene({
                 renderer.setPixelRatio(effectivePR);
                 composer.setPixelRatio(effectivePR);
                 renderer.setSize(curRw, curRh, false);
+                // composer.setSize already resizes the shared renderTarget by
+                // effectivePR; the old extra renderTarget.setSize(curRw, curRh)
+                // shrank it back to CSS pixels and blurred the whole chain
+                // after every resize (e.g. mobile address-bar show/hide).
                 composer.setSize(curRw, curRh);
-                renderTarget.setSize(curRw, curRh);
 
                 if (bokehPass) bokehPass.setSize(curRw, curRh);
                 // EffectComposer handles passing the correct physical size (effectiveWidth) to its passes.

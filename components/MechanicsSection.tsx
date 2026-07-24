@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import SectionDivider from './SectionDivider';
 import ScrambleText from './ScrambleText';
+import { useTranslation } from './LanguageContext';
 import styles from './MechanicsSection.module.css';
 import LeftSideMechanicsSVG from './LeftSideMechanicsSVG';
 import RightSideMechanicsSVG from './RightSideMechanicsSVG';
@@ -21,6 +22,7 @@ export default function MechanicsSection() {
   const rightColRef = React.useRef<HTMLDivElement>(null);
   const leftTitleRef = React.useRef<HTMLHeadingElement>(null);
   const rightTitleRef = React.useRef<HTMLHeadingElement>(null);
+  const { t } = useTranslation();
 
   useGSAP(() => {
     // Left column animation
@@ -85,7 +87,7 @@ export default function MechanicsSection() {
   return (
     <section className={styles.section} ref={containerRef}>
       <div className={styles.dividerWrapper}>
-        <SectionDivider title="MECHANICS" />
+        <SectionDivider title={t('mechanics.divider')} />
       </div>
       
       <div className={styles.container}>
@@ -94,11 +96,11 @@ export default function MechanicsSection() {
           <div className={styles.columnLeft} ref={leftColRef}>
             <div className={styles.block}>
               <h2 className={styles.title} ref={leftTitleRef}>
-                <ScrambleText text="One" trigger="scroll" characters="letters" delay={0} /><br />
-                <ScrambleText text="Endpoint" trigger="scroll" characters="letters" delay={300} />
+                <ScrambleText text={t('mechanics.left.title1')} trigger="scroll" characters="letters" delay={0} /><br />
+                <ScrambleText text={t('mechanics.left.title2')} trigger="scroll" characters="letters" delay={300} />
               </h2>
               <p className={styles.description}>
-                Keep the same Google APIs, SDKs, prompts and application logic. Update a single endpoint and you're done — no migration, no rewrites.
+                {t('mechanics.left.desc')}
               </p>
             </div>
 
@@ -115,11 +117,11 @@ export default function MechanicsSection() {
           <div className={styles.columnRight} ref={rightColRef}>
             <div className={styles.block}>
               <h2 className={styles.title} ref={rightTitleRef}>
-                <ScrambleText text="Our" trigger="scroll" characters="letters" delay={0} /><br />
-                <ScrambleText text="Network" trigger="scroll" characters="letters" delay={300} />
+                <ScrambleText text={t('mechanics.right.title1')} trigger="scroll" characters="letters" delay={0} /><br />
+                <ScrambleText text={t('mechanics.right.title2')} trigger="scroll" characters="letters" delay={300} />
               </h2>
               <p className={styles.description}>
-                We negotiate volume rates with Google and pass the savings to you. Post-paid billing. Built for production traffic — up to 30,000 RPM and 99.99% uptime.
+                {t('mechanics.right.desc')}
               </p>
             </div>
 

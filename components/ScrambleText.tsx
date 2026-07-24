@@ -45,6 +45,22 @@ export default function ScrambleText({
     }
     return new Set(text.split('').map((_, i) => i));
   });
+
+  // Reset state when text prop changes (e.g. language change)
+  useEffect(() => {
+    setDisplayText(text.split(''));
+    setRevealedIndices(() => {
+      if (!shouldScramble) {
+        return new Set(text.split('').map((_, i) => i));
+      }
+      if (trigger === 'scroll' && characters === 'letters') {
+        return new Set();
+      }
+      return new Set(text.split('').map((_, i) => i));
+    });
+    hasTriggeredRef.current = false;
+  }, [text, shouldScramble, trigger, characters]);
+
   const containerRef = useRef<HTMLSpanElement>(null);
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const frameRef = useRef<number>(0);
@@ -196,9 +212,12 @@ export default function ScrambleText({
     if (trigger === 'hover') {
       const triggerEl = el.closest('a, button') || el;
       const handleMouseEnter = () => scramble();
+      const handleMouseLeave = () => reset();
       triggerEl.addEventListener('mouseenter', handleMouseEnter);
+      triggerEl.addEventListener('mouseleave', handleMouseLeave);
       return () => {
         triggerEl.removeEventListener('mouseenter', handleMouseEnter);
+        triggerEl.removeEventListener('mouseleave', handleMouseLeave);
         reset();
       };
     }

@@ -107,9 +107,10 @@ export default function PuzzleGlobe({ size = 420, className = '' }: GlobeProps) 
     let landFeatures: any = null;
 
     // ---- Global animation state ----
-    let glowTime = 0;       // accumulates only while hovered
-    let glowActive = 0;     // 0..1 fade-in/out of hover state
+    let glowTime = 0;       // accumulates ambient and hover glow time
+    let glowActive = 0.35;  // start at ambient level
     const FADE_SPEED = 0.04;
+    const MIN_GLOW = 0.35;  // ambient glow always active
 
     const renderGlobe = () => {
       const scale = projection.scale();
@@ -151,13 +152,11 @@ export default function PuzzleGlobe({ size = 420, className = '' }: GlobeProps) 
         if (px < 0 || px > S || py < 0 || py > S) return;
 
         // flicker value: sine wave per dot, unique phase+speed
-        // only active when glowActive > 0
         let flicker = 0;
         if (glowActive > 0) {
-          // Each dot gets its own sin wave, delay prevents all lighting at once
           const t = Math.max(0, glowTime - dot.delay);
           const raw = Math.sin(t * dot.speed + dot.phase);
-          // Skewed: only light up on positive peaks (sparse flicker)
+          // Skewed positive peaks
           flicker = Math.max(0, raw) ** 2 * glowActive;
         }
 
@@ -178,9 +177,7 @@ export default function PuzzleGlobe({ size = 420, className = '' }: GlobeProps) 
 
     const loadData = async () => {
       try {
-        const res = await fetch(
-          'https://raw.githubusercontent.com/martynafford/natural-earth-geojson/refs/heads/master/110m/physical/ne_110m_land.json'
-        );
+        const res = await fetch('/assets/data/ne_110m_land.json');
         landFeatures = await res.json();
         landFeatures.features.forEach((f: any) => {
           const [[minLng, minLat], [maxLng, maxLat]] = d3.geoBounds(f);
@@ -190,8 +187,8 @@ export default function PuzzleGlobe({ size = 420, className = '' }: GlobeProps) 
                 allDots.push({
                   lng, lat,
                   phase: Math.random() * Math.PI * 2,
-                  speed: 0.8 + Math.random() * 2.4,   // 0.8–3.2 — diverse rates
-                  delay: Math.random() * 2.5,           // 0–2.5s stagger
+                  speed: 0.8 + Math.random() * 2.4,
+                  delay: Math.random() * 2.5,
                 });
               }
             }
@@ -203,57 +200,86 @@ export default function PuzzleGlobe({ size = 420, className = '' }: GlobeProps) 
       }
     };
 
-    // ---- Rotation ----
+    // ---- Rotation & Glow loop ----
     const rot: [number, number, number] = [0, -20, 0];
     let autoRotate = true;
     let lastTs = 0;
 
     const timer = d3.timer((elapsed) => {
-      const dt = Math.min((elapsed - lastTs) / 1000, 0.05); // seconds, capped
+      const dt = Math.min((elapsed - lastTs) / 1000, 0.05);
       lastTs = elapsed;
 
-      if (autoRotate) { rot[0] += 0.25; projection.rotate(rot); }
+      if (autoRotate) { 
+        rot[0] += 0.25; 
+        projection.rotate(rot); 
+      }
 
-      // Smooth fade in/out of glow
+      // Smooth fade in/out of glow with ambient minimum
       const hov = isHoveredRef.current;
       if (hov) {
         glowActive = Math.min(1, glowActive + FADE_SPEED);
         glowTime += dt;
       } else {
-        glowActive = Math.max(0, glowActive - FADE_SPEED * 0.7);
-        // glowTime decays so on re-hover dots restart nicely
-        if (glowActive === 0) glowTime = 0;
+        glowActive = Math.max(MIN_GLOW, glowActive - FADE_SPEED * 0.7);
+        glowTime += dt * 0.6; // ambient glow time progresses slightly slower
       }
 
       renderGlobe();
     });
 
-    // ---- Mouse events ----
+    // ---- Interaction handlers ----
     const onEnter = () => { isHoveredRef.current = true; };
     const onLeave = () => { isHoveredRef.current = false; };
 
-    // Drag
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: MouseEvent | TouchEvent) => {
       autoRotate = false;
-      const sx = e.clientX, sy = e.clientY;
+      isHoveredRef.current = true;
+
+      const isTouch = 'touches' in e;
+      const clientX = isTouch ? e.touches[0].clientX : e.clientX;
+      const clientY = isTouch ? e.touches[0].clientY : e.clientY;
+
+      const sx = clientX, sy = clientY;
       const sr: [number, number, number] = [...rot] as [number, number, number];
-      const onMv = (me: MouseEvent) => {
-        rot[0] = sr[0] + (me.clientX - sx) * 0.4;
-        rot[1] = Math.max(-90, Math.min(90, sr[1] - (me.clientY - sy) * 0.4));
+
+      const onMv = (me: MouseEvent | TouchEvent) => {
+        const moveX = 'touches' in me ? me.touches[0].clientX : me.clientX;
+        const moveY = 'touches' in me ? me.touches[0].clientY : me.clientY;
+
+        rot[0] = sr[0] + (moveX - sx) * 0.4;
+        rot[1] = Math.max(-90, Math.min(90, sr[1] - (moveY - sy) * 0.4));
         projection.rotate(rot);
       };
+
       const onUp = () => {
-        document.removeEventListener('mousemove', onMv);
-        document.removeEventListener('mouseup', onUp);
+        if (isTouch) {
+          document.removeEventListener('touchmove', onMv);
+          document.removeEventListener('touchend', onUp);
+          document.removeEventListener('touchcancel', onUp);
+        } else {
+          document.removeEventListener('mousemove', onMv);
+          document.removeEventListener('mouseup', onUp);
+        }
+        isHoveredRef.current = false;
         setTimeout(() => { autoRotate = true; }, 100);
       };
-      document.addEventListener('mousemove', onMv);
-      document.addEventListener('mouseup', onUp);
+
+      if (isTouch) {
+        document.addEventListener('touchmove', onMv, { passive: true });
+        document.addEventListener('touchend', onUp);
+        document.addEventListener('touchcancel', onUp);
+      } else {
+        document.addEventListener('mousemove', onMv);
+        document.addEventListener('mouseup', onUp);
+      }
     };
 
+    // Listeners
     canvas.addEventListener('mouseenter', onEnter);
     canvas.addEventListener('mouseleave', onLeave);
     canvas.addEventListener('mousedown', onDown);
+    canvas.addEventListener('touchstart', onDown, { passive: true });
+
     loadData();
 
     return () => {
@@ -261,6 +287,7 @@ export default function PuzzleGlobe({ size = 420, className = '' }: GlobeProps) 
       canvas.removeEventListener('mouseenter', onEnter);
       canvas.removeEventListener('mouseleave', onLeave);
       canvas.removeEventListener('mousedown', onDown);
+      canvas.removeEventListener('touchstart', onDown);
     };
   }, [size]);
 

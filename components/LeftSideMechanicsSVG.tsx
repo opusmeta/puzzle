@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from './LanguageContext';
 
 /*
  * HOW IT WORKS — pipeline flow (adapted from competitor's "how it works" logic,
@@ -80,18 +81,20 @@ function Connector({ d, digitY, digitX1, digitX2, dur, begin }: {
 }
 
 export default function LeftSideMechanicsSVG(props: React.SVGProps<SVGSVGElement>) {
+  const { t } = useTranslation();
+
   return (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 1073" fill="none" className={props.className}>
       {/* header tabs */}
       <path fill={C} d="M1 0h214.5v25H1z" />
       <text x="108" y="17" fill={BG} fontFamily={F} fontSize="11" letterSpacing="0.15em" textAnchor="middle">PIPELINE</text>
       <path stroke={C} d="M215 .5h213.5v24H215z" />
-      <text x="322" y="17" fill={C} fontFamily={F} fontSize="11" letterSpacing="0.15em" textAnchor="middle">FOUR STEPS / ONE POST</text>
+      <text x="322" y="17" fill={C} fontFamily={F} fontSize="11" letterSpacing="0.15em" textAnchor="middle">{t('mechanics.svg.steps')}</text>
 
       {/* 01 PURCHASE */}
       <StepCard
-        x={12} y={70} num="01" title="PURCHASE"
-        lines={["CLIENT BUYS A GENERATION INSIDE", "YOUR PRODUCT — UI, BOT, MARKETPLACE.", "YOU SET THE PRICE."]}
+        x={12} y={70} num="01" title={t('mechanics.svg.purchase')}
+        lines={[t('mechanics.svg.purchase.l1'), t('mechanics.svg.purchase.l2'), t('mechanics.svg.purchase.l3')]}
         icon={
           <g stroke={C} strokeWidth="1.1" fill="none">
             <path d="M1 2h3l2.4 10.5h9.6L18 5H5.2" strokeLinejoin="round" />
@@ -104,8 +107,8 @@ export default function LeftSideMechanicsSVG(props: React.SVGProps<SVGSVGElement
 
       {/* 02 API */}
       <StepCard
-        x={218} y={310} num="02" title="API"
-        lines={["ONE POST /V1/GENERATIONS.", "IDEMPOTENT. ASYNCHRONOUS.", "SAME GOOGLE SDKS AND PROMPTS."]}
+        x={218} y={310} num="02" title={t('mechanics.svg.api')}
+        lines={[t('mechanics.svg.api.l1'), t('mechanics.svg.api.l2'), t('mechanics.svg.api.l3')]}
         icon={
           <g stroke={C} strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
             <path d="M6 4 2 9l4 5M13 4l4 5-4 5M11 2 8 16" />
@@ -117,8 +120,8 @@ export default function LeftSideMechanicsSVG(props: React.SVGProps<SVGSVGElement
 
       {/* 03 GEMINI */}
       <StepCard
-        x={12} y={550} num="03" title="GEMINI"
-        lines={["LOAD-BALANCED ACROSS GEMINI", "MODELS. RETRIES. VALIDATION.", "UP TO 30,000 RPM."]}
+        x={12} y={550} num="03" title={t('mechanics.svg.gemini')}
+        lines={[t('mechanics.svg.gemini.l1'), t('mechanics.svg.gemini.l2'), t('mechanics.svg.gemini.l3')]}
         icon={
           <g stroke={C} strokeWidth="1.1" fill="none" strokeLinecap="round">
             <circle cx="9.5" cy="9.5" r="3.4" />
@@ -131,8 +134,8 @@ export default function LeftSideMechanicsSVG(props: React.SVGProps<SVGSVGElement
 
       {/* 04 WEBHOOK */}
       <StepCard
-        x={218} y={790} num="04" title="WEBHOOK"
-        lines={["HMAC-SIGNED WEBHOOK.", "PRESIGNED S3 LINK TO THE RESULT.", "DELIVERED TO YOUR CALLBACK."]}
+        x={218} y={790} num="04" title={t('mechanics.svg.webhook')}
+        lines={[t('mechanics.svg.webhook.l1'), t('mechanics.svg.webhook.l2'), t('mechanics.svg.webhook.l3')]}
         icon={
           <g stroke={C} strokeWidth="1.1" fill="none" strokeLinecap="round">
             <circle cx="4" cy="14" r="2.6" /><circle cx="15" cy="14" r="2.6" /><circle cx="9.5" cy="4" r="2.6" />
@@ -149,7 +152,7 @@ export default function LeftSideMechanicsSVG(props: React.SVGProps<SVGSVGElement
       <rect x="12" y="1000" width="406" height="58" stroke={DIM} strokeWidth="0.75" fill={BG} />
       <Corners x={12} y={1000} w={406} h={58} />
       <text x="28" y="1024" fill={GRAY} fontFamily={M} fontSize="9" letterSpacing="0.08em">NANO BANANA PRO - 1024x1024</text>
-      <text x="28" y="1043" fill={C} fontFamily={F} fontSize="10" letterSpacing="0.12em">READY — DELIVERED TO YOUR CALLBACK</text>
+      <text x="28" y="1043" fill={C} fontFamily={F} fontSize="10" letterSpacing="0.12em">{t('mechanics.svg.ready')}</text>
       <circle cx="398" cy="1029" r="3" fill={C}>
         <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite" />
       </circle>

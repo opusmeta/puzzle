@@ -236,7 +236,10 @@ export default function PuzzleScene({
         renderer.setSize(cw, ch);
 
         const pr = window.devicePixelRatio || 1;
-        const maxPR = isMobile ? 1.5 : 2.0;
+        // Mobile cap raised 1.5 -> 2.5: DPR-3 phones rendered at half density
+        // and the upscale looked blurry. 2.5 is visually near-native while
+        // bounding bloom cost on midrange GPUs.
+        const maxPR = isMobile ? 2.5 : 2.0;
         const cappedPR = Math.min(pr, maxPR);
         renderer.setPixelRatio(cappedPR);
 
@@ -249,7 +252,9 @@ export default function PuzzleScene({
         const renderTarget = new THREE.WebGLRenderTarget(cw, ch, {
             type: THREE.HalfFloatType,
             format: THREE.RGBAFormat,
-            samples: isMobile ? 0 : 4
+            // MSAA 4x everywhere: tile-based mobile GPUs resolve MSAA nearly
+            // for free, and without it the wireframe aliases badly on phones.
+            samples: 4
         });
 
         const renderScene = new RenderPass(scene, camera);
@@ -363,7 +368,7 @@ export default function PuzzleScene({
                 }
 
                 const curDPR = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
-                let effectivePR = Math.min(curDPR, 2.0);
+                let effectivePR = Math.min(curDPR, maxPR);
                 const proposedFBW = curRw * effectivePR;
                 const proposedFBH = curRh * effectivePR;
                 if (proposedFBW > maxFBWidth || proposedFBH > maxFBHeight) {
@@ -374,8 +379,11 @@ export default function PuzzleScene({
                 renderer.setPixelRatio(effectivePR);
                 composer.setPixelRatio(effectivePR);
                 renderer.setSize(curRw, curRh, false);
+                // composer.setSize already resizes the shared renderTarget by
+                // effectivePR; the old extra renderTarget.setSize(curRw, curRh)
+                // shrank it back to CSS pixels and blurred the whole chain
+                // after every resize (e.g. mobile address-bar show/hide).
                 composer.setSize(curRw, curRh);
-                renderTarget.setSize(curRw, curRh);
                 composer.render();
                 isResizing = false;
             };

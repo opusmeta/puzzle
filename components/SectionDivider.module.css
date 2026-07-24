@@ -4,6 +4,8 @@
   flex-direction: row;
   align-items: center;
   width: 100%;
+  height: 20px; /* Fixed even height to prevent subpixel rendering issues */
+  box-sizing: border-box;
 }
 
 .line {
@@ -20,16 +22,29 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 1px;
+  line-height: 20px;
 }
 
 .blockLeft {
   position: absolute;
   left: 0;
-  top: 50%; /* Starts exactly at the vertical center (the line) */
+  top: 5px; /* (20px divider height - 10px icon height) / 2 = 5px exact top */
+  width: 21px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  display: block;
+  pointer-events: none;
 }
 
 .blockRight {
   position: absolute;
   right: 0;
-  top: 50%; /* Starts exactly at the vertical center (the line) */
+  top: 5px; /* (20px divider height - 10px icon height) / 2 = 5px exact top */
+  width: 21px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  display: block;
+  pointer-events: none;
 }

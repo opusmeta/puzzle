@@ -4,29 +4,32 @@ import React, { useRef, useEffect } from 'react';
 import styles from './ProblemSection.module.css';
 import SectionDivider from './SectionDivider';
 import ScrambleText from './ScrambleText';
-import RiveAnimation from './RiveAnimation';
+import { SetupAnimation1, SetupAnimation2, SetupAnimation3 } from './SetupAnimations';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+
+import { useTranslation } from './LanguageContext';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 export default function ProblemSection() {
+  const { t } = useTranslation();
   const cards = [
     {
       number: '01',
-      text: 'Teams pay full retail API rates on every request to Google Cloud and Vertex AI. Costs scale linearly as you grow — with no discount in sight.',
+      text: t('problem.card1.text'),
       artboard: '01',
     },
     {
       number: '02',
-      text: 'Self-hosting your own inference layer means huge upfront cost, a DevOps team to maintain it, and no real access to Google\'s models.',
+      text: t('problem.card2.text'),
       artboard: '02',
     },
     {
       number: '03',
-      text: 'An all-or-nothing decision: overpay for the API, or build infrastructure you never wanted. Puzzle is the third option — same models, fraction of the cost.',
+      text: t('problem.card3.text'),
       artboard: '03',
     },
   ];
@@ -171,16 +174,16 @@ export default function ProblemSection() {
       titleTween?.scrollTrigger?.kill();
       triggers.forEach(st => st.kill());
     };
-  }, []);
+  }, [t]);
 
   return (
     <div className={styles.container} ref={sectionRef}>
       <section className={styles.section} id="core-problem">
         <div className={styles.leftCol}>
           <h2 className={styles.title} ref={titleRef}>
-            <ScrambleText text="The API" trigger="scroll" characters="letters" delay={0} /><br />
-            <ScrambleText text="Cost" trigger="scroll" characters="letters" delay={300} /><br />
-            <ScrambleText text="Problem" trigger="scroll" characters="letters" delay={600} />
+            <ScrambleText text={t('problem.title.line1')} trigger="scroll" characters="letters" delay={0} /><br />
+            <ScrambleText text={t('problem.title.line2')} trigger="scroll" characters="letters" delay={300} /><br />
+            <ScrambleText text={t('problem.title.line3')} trigger="scroll" characters="letters" delay={600} />
           </h2>
         </div>
         
@@ -201,12 +204,11 @@ export default function ProblemSection() {
               ref={el => { if (el) cardsRefs.current[idx] = el; }}
             >
               <div className={styles.animationWrapper}>
-                <RiveAnimation 
-                   src="/assets/animations/metric_-_the_setup.riv"
-                  artboard={card.artboard}
-                  stateMachine="State Machine 1"
-                  className={styles.riveCanvas}
-                />
+                <div className={styles.riveCanvas}>
+                  {card.artboard === '01' && <SetupAnimation1 />}
+                  {card.artboard === '02' && <SetupAnimation2 />}
+                  {card.artboard === '03' && <SetupAnimation3 />}
+                </div>
               </div>
               
               <div className={styles.textWrapper}>
@@ -222,7 +224,7 @@ export default function ProblemSection() {
       
       {/* Divider exactly like in the design with a gap from the section border */}
       <div className={styles.dividerWrapper}>
-        <SectionDivider title="THE CORE PROBLEM" />
+        <SectionDivider title={t('problem.divider')} />
       </div>
     </div>
   );

@@ -24,29 +24,6 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  experimental: {
-    serverActions: {
-      allowedOrigins: [
-        'wr1kuc-185-171-80-159.ru.tuna.am',
-        '*.tuna.am',
-        '*.loca.lt',
-        '*.tunnelmole.net',
-        '*.trycloudflare.com'
-      ],
-    },
-  },
-  // Next.js 14.1+ / 15 property for HMR
-  // @ts-ignore
-  allowedDevOrigins: [
-    'wr1kuc-185-171-80-159.ru.tuna.am',
-    '*.tuna.am',
-    '*.loca.lt',
-    '*.tunnelmole.net',
-    '*.trycloudflare.com'
-  ]
 };
 
 export default nextConfig;

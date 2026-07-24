@@ -6,6 +6,7 @@ import styles from './Footer.module.css';
 import PuzzleWordmark from './PuzzleWordmark';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import { useTranslation } from './LanguageContext';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -13,6 +14,7 @@ if (typeof window !== 'undefined') {
 
 export default function Footer() {
   const logoRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (logoRef.current) {
@@ -39,25 +41,25 @@ export default function Footer() {
           <div className={styles.sideLine}></div>
           <div className={styles.linksArea}>
             <div className={styles.column}>
-              <p className={styles.colTitle}>SITE</p>
+              <p className={styles.colTitle}>{t('footer.site')}</p>
               <div className={styles.links}>
-                <a href="#the-setup" className={styles.link}>THE SETUP</a>
-                <a href="#how-it-works" className={styles.link}>HOW IT WORKS</a>
-                <a href="#why-puzzle" className={styles.link}>WHY PUZZLE</a>
-                <a href="#faq" className={styles.link}>FAQ</a>
+                <a href="#the-setup" className={styles.link}>{t('nav.setup').toUpperCase()}</a>
+                <a href="#how-it-works" className={styles.link}>{t('nav.howItWorks').toUpperCase()}</a>
+                <a href="#why-puzzle" className={styles.link}>{t('nav.whyPuzzle').toUpperCase()}</a>
+                <a href="#faq" className={styles.link}>{t('nav.faq').toUpperCase()}</a>
               </div>
             </div>
 
             <div className={styles.column}>
-              <p className={styles.colTitle}>DOCS</p>
+              <p className={styles.colTitle}>{t('footer.docs')}</p>
               <div className={styles.links}>
-                <Link href="/docs" className={styles.link}>DOCS</Link>
-                <Link href="/docs#api-reference" className={styles.link}>API REFERENCE</Link>
+                <Link href="/docs" className={styles.link}>{t('footer.docs').toUpperCase()}</Link>
+                <Link href="/docs#api-reference" className={styles.link}>{t('footer.apiReference').toUpperCase()}</Link>
               </div>
             </div>
 
             <div className={styles.column}>
-              <p className={styles.colTitle}>SOCIALS</p>
+              <p className={styles.colTitle}>{t('footer.socials')}</p>
               <div className={styles.links}>
                 <a href="https://t.me/PUZZLE_Support_AI" className={styles.link}>TELEGRAM</a>
                 <a href="mailto:hello@puzzle.team" className={styles.link}>EMAIL</a>
@@ -74,7 +76,7 @@ export default function Footer() {
           <div className={styles.bottomArea}>
             <div className={styles.footerInfo}>
               <img src="/puzzle/logo-white.png" alt="Puzzle Logo" className={styles.infoIcon} />
-              <span className={styles.infoText}>ALL RIGHTS RESERVED.</span>
+              <span className={styles.infoText}>{t('footer.rights').toUpperCase()}</span>
             </div>
             <div className={styles.bigLogoWrapper} ref={logoRef}>
               <PuzzleWordmark className={styles.bigLogoDesktop} />

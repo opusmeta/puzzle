@@ -64,12 +64,12 @@ export const IconHover3D: React.FC<Props> = ({
   const isHoverVariant = currentVariant === 'Hover';
   const variants = [currentVariant === 'Default' ? 'GPnJri30y' : 'zEwHlJ7zp'];
 
-  const handleMouseEnter = async () => {
+  const handleMouseEnter = () => {
     setGestureState({ isHovered: true });
     setCurrentVariant('Hover');
   };
 
-  const handleMouseLeave = async () => {
+  const handleMouseLeave = () => {
     setGestureState({ isHovered: false });
     setCurrentVariant('Default');
   };
@@ -121,7 +121,7 @@ export const IconHover3D: React.FC<Props> = ({
               data-highlight={true}
               ref={refBinding}
               onMouseEnter={handleMouseEnter}
-              onMouseLeave={currentVariant === 'Hover' ? handleMouseLeave : undefined}
+              onMouseLeave={handleMouseLeave}
               style={{
                 backgroundColor: "transparent",
                 alignContent: "center",

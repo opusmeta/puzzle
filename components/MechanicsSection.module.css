@@ -260,6 +260,21 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .container {
+    padding-bottom: 60px;
+  }
+
+  .svgWrapper {
+    margin-top: 24px;
+    margin-bottom: 36px;
+  }
+
+  .columns {
+    gap: 40px;
+  }
+}
+
 @media (max-width: 768px) {
   .title {
     font-size: 32px;
@@ -274,10 +289,16 @@
     /* Smaller and more readable on mobile */
   }
 
+  .svgWrapper {
+    margin-top: 20px;
+    margin-bottom: 24px;
+  }
+
   .mechanicsSvg {
     width: 100%;
-    /* Make SVGs wider on mobile */
-    padding: 0 10px;
-    /* Slight padding so they don't exactly hit the bezel */
+    max-width: 440px;
+    margin: 0 auto;
+    display: block;
+    padding: 0;
   }
 }

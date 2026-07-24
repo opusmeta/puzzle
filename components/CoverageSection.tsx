@@ -9,6 +9,8 @@ import RiveAnimation from './RiveAnimation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 
+import { useTranslation } from './LanguageContext';
+
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
@@ -73,6 +75,7 @@ const CoverageCard: React.FC<CoverageCardProps> = ({ title, artboard, icon, colo
 };
 
 export const CoverageSection: React.FC = () => {
+  const { t } = useTranslation();
   const features = [
     {
       title: 'NANO BANANA',
@@ -110,8 +113,6 @@ export const CoverageSection: React.FC = () => {
   useEffect(() => {
     if (!sectionRef.current || !titleRef.current) return;
 
-
-
     const titleTween = gsap.fromTo(titleRef.current?.querySelectorAll('.scramble-container') || [], 
       { opacity: 0 }, 
       { 
@@ -134,15 +135,15 @@ export const CoverageSection: React.FC = () => {
 
   return (
     <section className={styles.section} ref={sectionRef}>
-      <SectionDivider title="COVERAGE" />
+      <SectionDivider title={t('coverage.divider')} />
 
       <div className={styles.container}>
         <div className={styles.titleWrapper}>
           <h2 className={styles.title} ref={titleRef}>
-            <ScrambleText text="EVERY" trigger="scroll" characters="letters" delay={0} />{' '}
+            <ScrambleText text={t('coverage.title.line1')} trigger="scroll" characters="letters" delay={0} />{' '}
             <br className={styles.mobileBreakOnly} />
-            <ScrambleText text="GOOGLE" trigger="scroll" characters="letters" delay={150} /><br />
-            <ScrambleText text="MODEL, ONE API" trigger="scroll" characters="letters" delay={300} />
+            <ScrambleText text={t('coverage.title.line2')} trigger="scroll" characters="letters" delay={150} /><br />
+            <ScrambleText text={t('coverage.title.line3')} trigger="scroll" characters="letters" delay={300} />
           </h2>
         </div>
 

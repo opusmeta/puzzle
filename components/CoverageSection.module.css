@@ -338,3 +338,20 @@
     margin-bottom: 20px;
   }
 }
+
+@media (max-width: 580px) {
+  .cardsContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    border-right: none;
+    border-bottom: 1px solid #343435;
+    height: auto;
+    min-height: 240px;
+  }
+
+  .card:last-child {
+    border-bottom: none;
+  }
+}

@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import SectionDivider from './SectionDivider';
 import ScrambleText from './ScrambleText';
+import { useTranslation } from './LanguageContext';
 import PuzzleGlobe from './ui/wireframe-dotted-globe';
 import styles from './WhyMetricWins.module.css';
 
@@ -97,6 +98,7 @@ interface WaveRowProps {
   activeRow: number | null;
   toggleRow: (i: number) => void;
 }
+
 
 function WaveRow({ index, item, activeRow, toggleRow }: WaveRowProps) {
   const [hovered, setHovered] = React.useState(false);
@@ -230,6 +232,7 @@ function WaveRow({ index, item, activeRow, toggleRow }: WaveRowProps) {
   );
 }
 export default function WhyMetricWins() {
+  const { t } = useTranslation();
   const [activeRow, setActiveRow] = React.useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -479,14 +482,14 @@ export default function WhyMetricWins() {
 
   return (
     <section className={styles.section} ref={sectionRef}>
-      <SectionDivider title="WHY PUZZLE" />
+      <SectionDivider title={t('why.divider')} />
 
       <div className={styles.container}>
         <div className={styles.heroSection}>
           <h2 className={styles.title} ref={titleRef}>
-            <ScrambleText text="Why" trigger="scroll" characters="letters" delay={0} /><br />
-            <ScrambleText text="Puzzle" trigger="scroll" characters="letters" delay={300} /><br />
-            <ScrambleText text="Wins" trigger="scroll" characters="letters" delay={600} />
+            <ScrambleText text={t('why.title.line1')} trigger="scroll" characters="letters" delay={0} /><br />
+            <ScrambleText text={t('why.title.line2')} trigger="scroll" characters="letters" delay={300} /><br />
+            <ScrambleText text={t('why.title.line3')} trigger="scroll" characters="letters" delay={600} />
           </h2>
 
           <div className={styles.svgWrapper} ref={svgRef}>
@@ -523,7 +526,7 @@ export default function WhyMetricWins() {
                 <svg className={styles.arrowSvg} viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M1 0V6.48729H14M10 11L14 6.48729L10 1.97444" stroke="currentColor" strokeWidth="2" strokeLinejoin="bevel" />
                 </svg>
-                <span className={styles.learnMoreText}>LEARN MORE [DOC]</span>
+                <span className={styles.learnMoreText}>{t('why.learnMore')}</span>
               </Link>
               <div className={styles.footerLine}>
                 <div className={styles.footerLineInner} />
@@ -534,11 +537,11 @@ export default function WhyMetricWins() {
 
         <div className={styles.featuresList} ref={listRef}>
           {[
-            { id: '1', title: 'Lower costs', desc: 'SIGNIFICANTLY BELOW GOOGLE RETAIL RATES. CONTACT US TO LEARN MORE.' },
-            { id: '2', title: 'Zero migration', desc: 'SAME APIS, SDKS, PROMPTS. JUST CHANGE BASE URL' },
-            { id: '3', title: 'Post-payment first', desc: 'NO PRE-FUNDING. OVERDRAFT LIMIT UP TO $500K' },
-            { id: '4', title: 'Production scale', desc: '30,000 RPM / 99.99% UPTIME / AUTO-RETRIES' },
-            { id: '5', title: 'Pay your way', desc: 'CRYPTO PREFERRED, BANK TRANSFERS ACCEPTED' }
+            { id: '1', title: t('why.row1.title'), desc: t('why.row1.desc') },
+            { id: '2', title: t('why.row2.title'), desc: t('why.row2.desc') },
+            { id: '3', title: t('why.row3.title'), desc: t('why.row3.desc') },
+            { id: '4', title: t('why.row4.title'), desc: t('why.row4.desc') },
+            { id: '5', title: t('why.row5.title'), desc: t('why.row5.desc') }
           ].map((item, index) => (
             <WaveRow
               key={index}

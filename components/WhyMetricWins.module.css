@@ -568,10 +568,10 @@
   }
 
   .largeText {
-    font-size: 26px;
+    font-size: clamp(20px, 5.5vw, 26px);
     white-space: normal;
-    line-height: 1.1;
-    max-width: 180px;
+    line-height: 1.15;
+    max-width: 100%;
     transform: none; /* Remove translateZ(0) — saves 10 GPU layers (5 rows × 2) */
     -webkit-font-smoothing: antialiased;
   }

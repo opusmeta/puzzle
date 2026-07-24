@@ -10,20 +10,22 @@ import shinyStyles from './ShinyButton.module.css';
 import gsap from 'gsap';
 import { ScrollToPlugin } from 'gsap/dist/ScrollToPlugin';
 import { usePathname } from 'next/navigation';
+import { useTranslation } from './LanguageContext';
 
 gsap.registerPlugin(ScrollToPlugin);
-
-const navLinks = [
-  { label: 'The setup', href: '#the-setup', targetId: 'the-setup' },
-  { label: 'How it works', href: '#how-it-works', targetId: 'how-it-works' },
-  { label: 'Why Puzzle', href: '#why-puzzle', targetId: 'why-puzzle' },
-  { label: 'Coverage', href: '#coverage', targetId: 'coverage' },
-  { label: 'FAQ', href: '#faq', targetId: 'faq' },
-];
 
 export default function Header() {
   const pathname = usePathname();
   const [isDocsPage, setIsDocsPage] = useState(false);
+  const { t } = useTranslation();
+
+  const navLinks = [
+    { label: t('nav.setup'), href: '#the-setup', targetId: 'the-setup' },
+    { label: t('nav.howItWorks'), href: '#how-it-works', targetId: 'how-it-works' },
+    { label: t('nav.whyPuzzle'), href: '#why-puzzle', targetId: 'why-puzzle' },
+    { label: t('nav.coverage'), href: '#coverage', targetId: 'coverage' },
+    { label: t('nav.faq'), href: '#faq', targetId: 'faq' },
+  ];
 
   useEffect(() => {
     if (pathname && pathname.startsWith('/docs')) {
@@ -94,8 +96,8 @@ export default function Header() {
 
         {/* Action buttons */}
         <div className={styles.actions}>
-          <ShinyButton href="#book" ariaLabel="Contact us" className={shinyStyles.compact}>
-            <ScrambleText text="Contact us" trigger="hover" speed={1.8} />
+          <ShinyButton href="/auth" ariaLabel="Sign in" className={shinyStyles.compact}>
+            <ScrambleText text={t('nav.contact')} trigger="hover" speed={1.8} />
           </ShinyButton>
         </div>
       </div>
